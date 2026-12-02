@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>時報廣場跨年圓夢 × 紐約過聖誕 | 美東冬日之旅</title>
+<style>
+  :root {
+    --bg-color: #FAF8F5;
+    --card-bg: #FFFFFF;
+    --text-main: #3A3532;
+    --text-sub: #7A726B;
+    --accent-brown: #8C6D53;
+    --accent-light: #EFECE6;
+    --border-color: #E6E1D8;
+    --tag-food-bg: #F5EBE0;
+    --tag-food-text: #9C5A25;
+    --tag-book-bg: #E8EFEA;
+    --tag-book-text: #3B6E52;
+    --tag-trans-bg: #EAEFF5;
+    --tag-trans-text: #3D5A80;
+    --history-bg: #F7F4EF;
+    --history-border: #DCD4C8;
+    --art-bg: #F3F6F4;
+    --art-border: #CBD6CE;
+    --art-accent: #3B6E52;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 65px;
+  }
+
+  header {
+    background-color: var(--bg-color);
+    padding: 18px 16px 10px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-main);
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    letter-spacing: 0.03em;
+  }
+
+  .mode-tabs {
+    display: flex;
+    background: var(--accent-light);
+    border-radius: 20px;
+    padding: 3px;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    border-radius: 16px;
+    color: var(--text-sub);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.active {
+    background: var(--card-bg);
+    color: var(--text-main);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .day-scroller {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px 0 6px;
+    scrollbar-width: none;
+  }
+  .day-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .day-pill {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 62px;
+  }
+
+  .day-pill.active {
+    background: var(--accent-brown);
+    color: #FFFFFF;
+    border-color: var(--accent-brown);
+  }
+
+  .day-pill .d-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .day-pill .d-date {
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .day-header-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .day-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .day-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent-brown);
+  }
+
+  .day-city {
+    font-size: 0.8rem;
+    background: var(--accent-light);
+    padding: 2px 10px;
+    border-radius: 10px;
+    color: var(--text-main);
+  }
+
+  .day-summary {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+  }
+
+  .period-section {
+    margin-bottom: 20px;
+  }
+
+  .period-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .period-label::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-brown);
+  }
+
+  .event-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(58, 53, 50, 0.02);
+  }
+
+  .event-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .event-time {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-brown);
+    margin-bottom: 2px;
+  }
+
+  .event-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.4;
+  }
+
+  .event-note {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .tag-food { background: var(--tag-food-bg); color: var(--tag-food-text); }
+  .tag-book { background: var(--tag-book-bg); color: var(--tag-book-text); }
+  .tag-trans { background: var(--tag-trans-bg); color: var(--tag-trans-text); }
+
+  .map-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .map-btn:active {
+    background: var(--accent-light);
+  }
+
+  /* 折疊區塊群組（歷史小故事 & 館藏路線） */
+  .details-stack {
+    margin-top: 10px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .history-details, .guide-details {
+    width: 100%;
+  }
+
+  .history-summary, .guide-summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    user-select: none;
+    transition: background-color 0.2s;
+  }
+
+  .history-summary {
+    color: var(--accent-brown);
+    background-color: var(--history-bg);
+    border: 1px solid var(--history-border);
+  }
+
+  .guide-summary {
+    color: var(--art-accent);
+    background-color: var(--art-bg);
+    border: 1px solid var(--art-border);
+  }
+
+  .history-summary::-webkit-details-marker,
+  .guide-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .history-summary::after,
+  .guide-summary::after {
+    content: "▾";
+    font-size: 0.85rem;
+    transition: transform 0.2s;
+  }
+
+  .history-details[open] .history-summary::after,
+  .guide-details[open] .guide-summary::after {
+    transform: rotate(180deg);
+  }
+
+  .history-content {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background-color: var(--history-bg);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-brown);
+    font-size: 0.83rem;
+    color: var(--text-main);
+  }
+
+  .guide-content {
+    margin-top: 8px;
+    padding: 12px;
+    background-color: var(--art-bg);
+    border-radius: 10px;
+    border-left: 3px solid var(--art-accent);
+    font-size: 0.83rem;
+    color: var(--text-main);
+  }
+
+  .guide-section-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--art-accent);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .guide-section-title.mt {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--art-border);
+  }
+
+  .route-list {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.55;
+  }
+
+  .route-list li {
+    margin-bottom: 5px;
+  }
+
+  .route-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .history-list {
+    margin: 0;
+    padding-left: 16px;
+    line-height: 1.55;
+  }
+
+  .history-list li {
+    margin-bottom: 5px;
+  }
+
+  .history-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .work-room {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: #FFFFFF;
+    color: var(--art-accent);
+    border: 1px solid var(--art-border);
+    padding: 0 6px;
+    border-radius: 5px;
+    margin-right: 4px;
+  }
+
+  .story-links {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid var(--history-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .guide-content .story-links {
+    border-top-color: var(--art-border);
+  }
+
+  .story-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.76rem;
+    color: var(--accent-brown);
+    text-decoration: none;
+    background: var(--card-bg);
+    border: 1px solid var(--history-border);
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+
+  .guide-content .story-link {
+    color: var(--art-accent);
+    border-color: var(--art-border);
+  }
+
+  .story-link:active {
+    background: var(--accent-light);
+  }
+
+  .checklist-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .checklist-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent-brown);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-color);
+    cursor: pointer;
+  }
+
+  .check-item:last-child {
+    border-bottom: none;
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-brown);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-item span {
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .check-item.checked span {
+    text-decoration: line-through;
+    color: var(--text-sub);
+    opacity: 0.6;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250, 248, 245, 0.95);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .nav-arrow {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>時報廣場跨年圓夢 × 紐約過聖誕</h1>
+      <div class="subtitle">12/18 – 01/04 ・ 兩人同行・美東冬日漫遊</div>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-btn active" onclick="switchMode('itinerary')" id="btn-itinerary">行程</button>
+      <button class="mode-btn" onclick="switchMode('checklist')" id="btn-checklist">清單</button>
+      <button class="mode-btn" onclick="switchMode('shopping')" id="btn-shopping">必買</button>
+    </div>
+  </div>
+  <div class="day-scroller" id="dayScroller"></div>
+</header>
+
+<main id="itineraryView"></main>
+
+<main id="checklistView" class="hidden">
+  <div class="checklist-card">
+    <div class="checklist-title">預約與重要憑證確認（兩人共用）</div>
+    <div id="list-bookings"></div>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-title">美東12月跨年・抗寒穿搭清單</div>
+    <div id="list-clothes"></div>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-title">隨身與交通小物</div>
+    <div id="list-misc"></div>
+  </div>
+</main>
+
+<main id="shoppingView" class="hidden">
+  <div class="checklist-card">
+    <div class="checklist-title">必買清單（待補充內容）</div>
+    <div id="list-shopping"></div>
+  </div>
+</main>
+
+<div class="bottom-nav" id="bottomNav">
+  <button class="nav-arrow" id="prevDayBtn" onclick="changeDay(-1)">← 上一天</button>
+  <span id="bottomDayIndicator" style="font-size:0.82rem; color:var(--text-sub); align-self:center;">Day 0</span>
+  <button class="nav-arrow" id="nextDayBtn" onclick="changeDay(1)">下一天 →</button>
+</div>
+
+<script>
+const tripData = [
+  {
+    "day": "Day 0",
+    "date": "12/18 (五)",
+    "city": "台北 → 紐約 LIC",
+    "summary": "啟程飛往美國，抵達後前往長島市住宿休息。",
+    "periods": [
+      {
+        "name": "晚上・啟程與抵達",
+        "events": [
+          {
+            "time": "19:20",
+            "title": "搭機出發前往美國",
+            "note": "建議提前 2.5~3 小時抵達機場辦理登機。",
+            "map": ""
+          },
+          {
+            "time": "21:05",
+            "title": "抵達美國・專車接送至 LIC Plaza",
+            "note": "領取行李並與接送司機碰面，前往長島市飯店辦理入住休息。",
+            "map": "LIC Plaza Queens NY",
+            "history": {
+              "points": [
+                "長島市（Long Island City）位於皇后區最西端，隔著東河與曼哈頓中城相望。",
+                "19世紀曾是繁華的工業與製造業重鎮（如著名的銀杯製片廠與百事可樂霓虹燈看板所在地），近年轉型為藝術聚落與新興住宅區。"
+              ],
+              "links": [
+                { "text": "📖 維基百科：長島市歷史", "url": "https://zh.wikipedia.org/zh-tw/%E9%95%B7%E5%B3%B6%E5%B8%82" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 1",
+    "date": "12/19 (六)",
+    "city": "紐約 → 華盛頓特區",
+    "summary": "寄放行李搭火車南下 DC，造訪國會圖書館與喬治敦晚餐。",
+    "periods": [
+      {
+        "name": "上午・寄放行李與出發",
+        "events": [
+          {
+            "time": "07:00",
+            "title": "起床吃早餐",
+            "note": "整理輕便過夜包（大件行李將寄放在紐約）。",
+            "map": ""
+          },
+          {
+            "time": "08:00 - 08:30",
+            "title": "LIC 搭車前往 Penn Station",
+            "note": "預留 30 分鐘車程前往曼哈頓賓州車站。",
+            "tag": "trans",
+            "tagText": "交通移動",
+            "map": "Penn Station New York"
+          },
+          {
+            "time": "08:45",
+            "title": "寄放行李 (Radical Storage)",
+            "note": "地點：Luggage Storage Penn Station Subway Station。寄放完若有時間可買貝果當火車午餐。",
+            "tag": "book",
+            "tagText": "行李寄放",
+            "map": "Penn Station New York"
+          }
+        ]
+      },
+      {
+        "name": "下午・前進華盛頓特區",
+        "events": [
+          {
+            "time": "10:08 - 13:37",
+            "title": "Moynihan Train Hall → DC Union Station",
+            "note": "搭乘火車南下華盛頓特區。",
+            "tag": "trans",
+            "tagText": "火車移動",
+            "map": "Moynihan Train Hall at Penn Station",
+            "history": {
+              "points": [
+                "Moynihan Train Hall 改建自1912年落成的紐約郵政總局大樓（James A. Farley Building），採新古典主義布雜藝術風格。",
+                "其挑高玻璃天幕設計，正是為了致敬1963年被拆除的舊賓州車站輝煌建築。"
+              ],
+              "links": [
+                { "text": "🏛️ 莫伊尼漢火車大廳建築故事", "url": "https://en.wikipedia.org/wiki/Moynihan_Train_Hall" }
+              ]
+            }
+          },
+          {
+            "time": "14:00",
+            "title": "飯店 Check-in：The Royal Sonesta",
+            "note": "從 Union Station 步行前往 The Royal Sonesta Washington, DC Capitol Hill 放行李。",
+            "map": "The Royal Sonesta Washington, DC Capitol Hill"
+          },
+          {
+            "time": "15:00",
+            "title": "國會圖書館 Library of Congress",
+            "note": "從飯店步行約 20 分鐘。注意：最晚 16:30 入場！",
+            "tag": "book",
+            "tagText": "已預約・最晚16:30入場",
+            "map": "Library of Congress Washington DC",
+            "history": {
+              "points": [
+                "創立於1800年，是美國歷史最悠久的聯邦文化機構，也是全球館藏量最大的圖書館之一。",
+                "1814年英美戰爭期間原館藏遭英軍焚毀，前總統湯瑪斯·傑佛遜將自己畢生珍藏的6,487冊私人藏書售予國會，奠定了重建基石。",
+                "主館傑佛遜大樓（Thomas Jefferson Building）以極盡華麗的鍍金圓頂與大理石大廳聞名。"
+              ],
+              "links": [
+                { "text": "📚 維基百科：美國國會圖書館", "url": "https://zh.wikipedia.org/zh-tw/%E7%BE%8E%E5%9B%BD%E5%9B%BD%E4%BC%9A%E5%9B%BE%E4%B9%A6%E9%A6%86" },
+                { "text": "✨ 傑佛遜的私人書庫傳奇", "url": "https://www.loc.gov/exhibits/thomas-jeffersons-library/" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 1 小時精華參觀路線（傑佛遜大樓）",
+              "route": [
+                "1F 大廳（Great Hall）：仰望75英尺挑高彩繪玻璃圓頂與大理石雕像階梯，先拍建築全景。",
+                "2F 閱覽室觀景台（Main Reading Room Overlook）：隔著玻璃俯瞰全球最美的八角形圓頂閱覽室（留意欄杆上的哲學與科學雕像）。",
+                "2F 湯瑪斯·傑佛遜圖書館特展（Thomas Jefferson's Library）：看總統親手按「記憶、理性、想像」分類的原始藏書陣列。",
+                "1F 珍本展廳（Gutenberg Bible）：欣賞15世紀德國古騰堡聖經真跡（西方活字印刷術開端）。"
+              ],
+              "highlightsTitle": "🎨 必看重點展品",
+              "highlights": [
+                { "room": "1F 大廳", "name": "《古騰堡聖經》Gutenberg Bible（1455）", "desc": "全球現存僅49部的西方首批活字印刷聖經，紙張與墨色歷經五百年依然清晰。" },
+                { "room": "2F 展廳", "name": "傑佛遜私人藏書庫", "desc": "綠色標籤代表1815年購入的原版書籍，展現美國開國元勳驚人的閱讀廣度。" },
+                { "room": "2F 觀景台", "name": "主閱覽室穹頂壁畫", "desc": "中央圓頂繪有代表人類文明進步的12個人物像，建築細節極度奢華。" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・喬治敦經典晚餐",
+        "events": [
+          {
+            "time": "18:30",
+            "title": "Martin's Tavern 晚餐",
+            "note": "搭乘大眾運輸前往喬治敦（Georgetown）歷史名店用餐。",
+            "tag": "food",
+            "tagText": "預約/名店晚餐",
+            "map": "Martin's Tavern Washington DC",
+            "history": {
+              "points": [
+                "創立於1933年（美國禁酒令結束當年），由前美式足球員 Billy Martin 開設，已傳承四代。",
+                "店內第3號卡座（Booth #3）被稱為「求婚包廂」，1953年6月24日，當時還是參議員的約翰·甘迺迪（JFK）便在此向賈桂琳求婚！",
+                "從杜魯門到拜登，幾乎每位現代美國總統都曾光臨此地。"
+              ],
+              "links": [
+                { "text": "💍 官網故事：JFK求婚卡座傳奇", "url": "https://www.martinstavern.com/our-story/" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 2",
+    "date": "12/20 (日)",
+    "city": "華盛頓特區 DC",
+    "summary": "東市集早午餐、國家級博物館巡禮與夜間紀念碑散步。",
+    "periods": [
+      {
+        "name": "上午・東市集早午餐",
+        "events": [
+          {
+            "time": "09:30",
+            "title": "Eastern Market 東市集 & The Market Lunch",
+            "note": "營業至 13:00 左右。必吃：藍莓煎餅、蟹肉餅！有時間可順逛旁邊的 Capitol Hill Books。",
+            "tag": "food",
+            "tagText": "必吃美食",
+            "map": "Eastern Market Washington DC",
+            "history": {
+              "points": [
+                "建於1873年，由建築師 Adolf Cluss 設計，是華盛頓特區唯一保存至今並持續營運的19世紀公共生鮮市場。",
+                "2007年曾遭遇嚴重火災毀損屋頂，經過兩年精心修復後重新開放，是國會山莊居民週末生活的核心。"
+              ],
+              "links": [
+                { "text": "🥞 Eastern Market 百年市集歷史", "url": "https://en.wikipedia.org/wiki/Eastern_Market_(Washington,_D.C.)" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・國家藝廊與檔案館",
+        "events": [
+          {
+            "time": "12:30",
+            "title": "國家藝廊 National Gallery of Art",
+            "note": "免預約入場，館內設有免費置物區，B1 有美食街可補給。",
+            "map": "National Gallery of Art Washington DC",
+            "history": {
+              "points": [
+                "1937年由銀行家兼前財政部長安德魯·梅隆（Andrew W. Mellon）捐贈巨額資金與私人珍藏成立。",
+                "西棟（新古典主義）收藏達文西《吉內薇拉·德·班琪》（全美洲唯一真跡）與莫內等大師作品；東棟則由華裔建築大師貝聿銘設計，充滿現代幾何美學。"
+              ],
+              "links": [
+                { "text": "🎨 維基百科：美國國家藝廊", "url": "https://zh.wikipedia.org/zh-tw/%E5%9C%8B%E5%AE%B6%E8%97%9D%E8%A1%93%E9%A4%A8_(%E8%8F%AF%E7%9B%9B%E9%A0%93)" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 2 小時精華路線（西棟古典 → 地下連通道 → 東棟現代）",
+              "route": [
+                "西棟 Main Floor（第6展廳）：先看鎮館之寶達文西唯一美洲真跡，接著往文藝復興展廳看拉斐爾。",
+                "西棟 Main Floor（第39、50A展廳）：經過北方文藝復興與荷蘭黃金時代，欣賞揚·范·艾克與維梅爾細膩光影。",
+                "西棟 Main Floor（第85–89展廳）：走進印象派展區，看莫內《撐陽傘的女人》與瑪麗·卡薩特畫作。",
+                "B1 地下連通道（Concourse）：經過美式瀑布餐廳與會變色的《多重宇宙》光影隧道，直達貝聿銘設計的東棟。",
+                "東棟 Atrium 中庭：抬頭仰望巨型動態雕塑，若還有時間可搭電梯上樓看波普藝術與羅斯科色域繪畫。"
+              ],
+              "highlightsTitle": "🎨 必看鎮館名作",
+              "highlights": [
+                { "room": "西棟 Gallery 6", "name": "達文西《吉內薇拉·德·班琪》", "desc": "全美洲唯一一幅達文西油畫真跡！畫作背面還繪有月桂與棕櫚枝徽章（記得繞到背面看）。" },
+                { "room": "西棟 Gallery 39", "name": "揚·范·艾克《天使報喜》", "desc": "15世紀尼德蘭油畫巔峰，聖母瑪利亞的回應文字故意上下顛倒繪製，方便上帝從天上閱讀。" },
+                { "room": "西棟 Gallery 85", "name": "莫內《撐陽傘的女人》", "desc": "捕捉妻子卡蜜兒與兒子在微風草坡上的瞬間光影，筆觸輕快充滿生命力。" },
+                { "room": "東棟 中庭", "name": "亞歷山大·考爾德《無題》動態雕塑", "desc": "長達26公尺的巨型鋁製懸吊雕塑，完全不靠馬達，僅憑館內自然空氣對流緩緩旋轉。" }
+              ],
+              "links": [
+                { "text": "🗺️ 官網 Must-Sees 樓層導覽", "url": "https://www.nga.gov/visit/must-sees" }
+              ]
+            }
+          },
+          {
+            "time": "15:00",
+            "title": "國家檔案博物館 National Archives Museum",
+            "note": "已預約免費入場（或 $1 USD 快速通關），參觀美國獨立宣言真跡。",
+            "tag": "book",
+            "tagText": "已預約 15:00",
+            "map": "National Archives Museum Washington DC",
+            "history": {
+              "points": [
+                "圓形大廳（Rotunda）珍藏著美國建國三大憲章原件：《獨立宣言》、《美國憲法》與《權利法案》。",
+                "文件保存在充滿惰性氣體（氬氣）的防彈鈦金屬展示櫃中，夜間還會降入地下20英尺的強化鋼筋防爆金庫內。"
+              ],
+              "links": [
+                { "text": "📜 美國國家檔案館建國憲章介紹", "url": "https://www.archives.gov/founding-docs" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 45 分鐘動線（圓形大廳 → 魯賓斯坦畫廊）",
+              "route": [
+                "進入圓形大廳（Rotunda for the Charters of Freedom）：光線刻意調暗以保護羊皮紙，建議依序從左至右排隊近距離觀看。",
+                "左側展櫃：《獨立宣言》（1776年）原件，尋找右下角約翰·漢考克超大的簽名。",
+                "中央展櫃：《美國憲法》（1787年）四頁原稿，開頭「We the People」清晰可見。",
+                "右側展櫃：《權利法案》（1791年）原件，保障言論與宗教自由的前十條修正案。",
+                "離開圓形大廳前：順路參觀大廳旁的《大憲章》（1297年版本）與解放黑奴宣言特展。"
+              ],
+              "highlightsTitle": "📜 必看鎮館文獻",
+              "highlights": [
+                { "room": "圓形大廳 左", "name": "《獨立宣言》原件（1776）", "desc": "由湯瑪斯·傑佛遜起草，因年代久遠墨水已大幅褪色，近距離能感受到歷史的真實質感。" },
+                { "room": "圓形大廳 中", "name": "《美國憲法》原件（1787）", "desc": "全球現行最古老的成文國家憲法，保存狀態比獨立宣言清晰許多。" },
+                { "room": "魯賓斯坦畫廊", "name": "1297年英國《大憲章》Magna Carta", "desc": "西半球唯一公開展出的大憲章原件，奠定了現代法治與人權的基石。" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・DC 經典夜景散步",
+        "events": [
+          {
+            "time": "18:00",
+            "title": "晚餐隨意吃：Pho 54 或 District Taco",
+            "note": "熱騰騰越南河粉或美式墨西哥塔可。",
+            "tag": "food",
+            "tagText": "晚餐推薦",
+            "map": "District Taco Metro Center"
+          },
+          {
+            "time": "19:30",
+            "title": "夜景巡禮：白宮 → 國家聖誕樹 → 紀念碑",
+            "note": "依序散步欣賞：白宮外觀 (The White House) → 國家聖誕樹 (National Christmas Tree) → 二戰紀念碑 → 林肯紀念堂（皆在同一座國家廣場公園軸線上）。",
+            "map": "Lincoln Memorial Washington DC",
+            "history": {
+              "points": [
+                "國家聖誕樹點燈傳統始於1923年聖誕夜，由時任總統卡爾文·柯立芝在白宮南側橢圓形草坪點亮第一棵聖誕樹。",
+                "林肯紀念堂仿古希臘巴特農神殿建造，36根大理石柱象徵林肯遇刺時美國的36個州；1963年馬丁·路德·金恩博士曾在此階梯發表《我有一個夢想》演說。"
+              ],
+              "links": [
+                { "text": "🎄 國家聖誕樹百年歷史", "url": "https://thenationaltree.org/history/" },
+                { "text": "🏛️ 維基百科：林肯紀念堂", "url": "https://zh.wikipedia.org/zh-tw/%E6%9E%97%E8%82%AF%E7%BA%AA%E5%BF%B5%E5%A0%82" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 3",
+    "date": "12/21 (一)",
+    "city": "華盛頓特區 → 費城",
+    "summary": "國會大廈深度導覽、郵政博物館，下午搭火車前往費城。",
+    "periods": [
+      {
+        "name": "上午・國會山莊導覽",
+        "events": [
+          {
+            "time": "09:30",
+            "title": "飯店 Check-out 並寄放行李",
+            "note": "將行李寄放在 The Royal Sonesta 櫃檯。",
+            "map": "The Royal Sonesta Washington, DC Capitol Hill"
+          },
+          {
+            "time": "10:10",
+            "title": "抵達國會大廈進行安檢",
+            "note": "預留 30 分鐘安檢時間，準備參加 10:40 場次。",
+            "map": "United States Capitol Visitor Center"
+          },
+          {
+            "time": "10:40 - 11:40",
+            "title": "國會大廈導覽 (1 小時)",
+            "note": "已預約導覽，結束後 12:00 可直接在國會食堂吃午餐。",
+            "tag": "book",
+            "tagText": "已預約 10:40",
+            "map": "United States Capitol",
+            "history": {
+              "points": [
+                "1793年由喬治·華盛頓親自奠基，巨大的白色鑄鐵圓頂在南北戰爭期間仍持續施工，象徵聯邦統一的決心。",
+                "圓頂天花板繪有義大利畫家布魯米迪創作的巨幅濕壁畫《華盛頓神化》（The Apotheosis of Washington）。"
+              ],
+              "links": [
+                { "text": "🏛️ 維基百科：美國國會大廈", "url": "https://zh.wikipedia.org/zh-tw/%E7%BE%8E%E5%9B%BD%E5%9B%BD%E4%BC%9A%E5%A4%A7%E5%8E%A6" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 官方導覽行進動線（跟隨導覽員耳機）",
+              "route": [
+                "解放廳（Emancipation Hall）：集合觀看13分鐘介紹影片，廳內矗立著石膏原模「自由雕像（Statue of Freedom）」。",
+                "地下室（Crypt）：位於圓頂正下方，參觀地面標記華盛頓特區四大象限中心的「羅盤星（Compass Star）」。",
+                "圓形大廳（Rotunda）：全場最高潮！仰望55公尺高圓頂壁畫與四周描繪美國建國歷史的巨幅油畫。",
+                "國家雕像大廳（National Statuary Hall）：前眾議院議事廳，具有神奇的聲學回音效應，每州可捐贈兩座代表人物雕像。"
+              ],
+              "highlightsTitle": "🏛️ 必看建築與文物亮點",
+              "highlights": [
+                { "room": "圓形大廳頂部", "name": "濕壁畫《華盛頓神化》", "desc": "開國總統華盛頓身披紫袍升上天際，身旁圍繞自由與勝利女神及13位少女（代表最初13州）。" },
+                { "room": "雕像大廳", "name": "聲學回音點（Whispering Spot）", "desc": "當年約翰·昆西·亞當斯議員曾利用此處的弧形天花板回音，偷聽遠處政敵的悄悄話。" },
+                { "room": "解放廳", "name": "奴隸勞動紀念碑", "desc": "紀念18世紀參與建造國會大廈的非洲裔被奴役勞工。" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・郵政博物館與前往費城",
+        "events": [
+          {
+            "time": "13:00",
+            "title": "史密森尼國家郵政博物館",
+            "note": "從國會步行約 16 分鐘，免預約免費參觀。",
+            "map": "Smithsonian National Postal Museum",
+            "history": {
+              "points": [
+                "館址前身為1914年落成的華盛頓市郵政總局，挑高大廳懸掛著早期郵政航空時代的真實雙翼飛機。",
+                "館內收藏超過600萬件郵票與郵政文物，包含全球最著名的錯體郵票之一「倒置珍妮」（Inverted Jenny）。"
+              ],
+              "links": [
+                { "text": "📮 史密森尼國家郵政博物館官網故事", "url": "https://postalmuseum.si.edu/" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 1 小時動線（下層挑高中庭 → 1F 格羅斯郵票畫廊）",
+              "route": [
+                "搭電扶梯下至 Lower Level 中庭：先看真實的1930年代福特A型郵政卡車、驛馬車與頭頂懸掛的三架早期郵政雙翼飛機。",
+                "Systems at Work 展區：體驗鐵路郵車（Railway Post Office）如何在行駛的火車上高速分揀信件。",
+                "回到 1F 威廉·H·格羅斯郵票畫廊（William H. Gross Stamp Gallery）：全球最大的郵票專門展廳，別忘了在紀念品櫃台免費領取6張自選實體郵票帶回家紀念！"
+              ],
+              "highlightsTitle": "📮 必看珍稀館藏",
+              "highlights": [
+                { "room": "1F 珍寶庫", "name": "錯體郵票《倒置珍妮》Inverted Jenny（1918）", "desc": "因印刷失誤導致飛機圖案上下顛倒，全美僅印出100張，單張拍賣價高達百萬美元。" },
+                { "room": "B1 中庭", "name": "郵政犬 Owney 標本與獎章", "desc": "19世紀一隻愛搭火車跟著郵袋環遊全美甚至環遊世界的流浪狗吉祥物，身上掛滿各地郵局頒發的金屬牌。" }
+              ]
+            }
+          },
+          {
+            "time": "14:30",
+            "title": "回飯店拿行李 → 前往 Union Station",
+            "note": "返回 The Royal Sonesta 取回行李並前往車站。",
+            "map": "Washington Union Station"
+          },
+          {
+            "time": "16:02",
+            "title": "搭火車前往費城 Philadelphia",
+            "note": "告別 DC，前往賓州費城。",
+            "tag": "trans",
+            "tagText": "火車移動",
+            "map": "William H. Gray III 30th Street Station"
+          }
+        ]
+      },
+      {
+        "name": "晚上・費城耶誕市集",
+        "events": [
+          {
+            "time": "18:30",
+            "title": "入住 Residence Inn Philadelphia Center City",
+            "note": "從車站搭地鐵或計程車前往市中心飯店 Check-in。",
+            "map": "Residence Inn by Marriott Philadelphia Center City"
+          },
+          {
+            "time": "19:30",
+            "title": "費城市政廳耶誕市集 Dilworth Park",
+            "note": "從飯店步行即達，感受費城聖誕村燈飾與熱紅酒氣氛。",
+            "tag": "food",
+            "tagText": "聖誕市集",
+            "map": "Dilworth Park Philadelphia",
+            "history": {
+              "points": [
+                "費城市政廳（Philadelphia City Hall）建於1871至1901年，曾是全球最高建築，頂端矗立著高達11公尺的費城創始人威廉·佩恩（William Penn）銅像。",
+                "過去城市曾有不成文規定，任何建築不得高於威廉·佩恩的帽子，直到1987年才被打破。"
+              ],
+              "links": [
+                { "text": "🏰 維基百科：費城市政廳", "url": "https://zh.wikipedia.org/zh-tw/%E8%B4%B9%E5%9F%8E%E5%B8%82%E6%94%BF%E5%8E%85" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 4",
+    "date": "12/22 (二)",
+    "city": "費城 Philadelphia",
+    "summary": "東州教養所探秘、瑞汀市場起司牛排、美國獨立歷史巡禮。",
+    "periods": [
+      {
+        "name": "上午・愛情公園與東州教養所",
+        "events": [
+          {
+            "time": "09:30",
+            "title": "Love Park 拍照 → 搭公車前往東州教養所",
+            "note": "在著名的 LOVE 雕塑打卡後，搭公車（約 20 分鐘）前往 Eastern State Penitentiary，預計停留 2.5 小時。",
+            "map": "Eastern State Penitentiary",
+            "history": {
+              "points": [
+                "1829年啟用，首創「賓州制」單獨囚禁改革理念（讓囚犯在安靜與悔悟中反思），車輪輻射狀監獄建築影響了全球超過300座監獄的設計。",
+                "芝加哥黑幫老大艾爾·卡彭（Al Capone）曾於1929年在此服刑8個月，他的牢房裡甚至擺設了高級地毯、油畫與收音機。"
+              ],
+              "links": [
+                { "text": "⛓️ 維基百科：東州教養所", "url": "https://zh.wikipedia.org/zh-tw/%E6%9D%B1%E5%B7%9E%E6%95%99%E9%A4%8A%E6%89%80" },
+                { "text": "🎩 艾爾·卡彭的豪華牢房故事", "url": "https://www.easternstate.org/explore/exhibits/al-capones-cell" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 2 小時導覽動線（領取史蒂夫·布希密配音導覽機）",
+              "route": [
+                "中央監視塔（Center Surveillance Hub）：站在輻射狀走廊正中心，體驗當年獄卒一人即可同時監看七條牢房長廊的設計。",
+                "第8區牢房（Cellblock 8）：參觀黑幫老大艾爾·卡彭（Al Capone）當年奢華的專屬單人牢房。",
+                "第1區與天井（Cellblock 1 & Exercise Yards）：觀察天窗「上帝之眼（Eye of God）」以及囚犯放風時必須戴上頭套避免彼此認出的規則。",
+                "猶太會堂與醫院區（Synagogue & Hospital）：感受斑駁廢墟與神聖宗教空間交織的震撼氛圍。"
+              ],
+              "highlightsTitle": "⛓️ 必看歷史現場",
+              "highlights": [
+                { "room": "Cellblock 8", "name": "艾爾·卡彭的豪華牢房", "desc": "擺放古董書桌、檯燈與油畫，與其他陰冷潮濕的普通牢房形成強烈對比。" },
+                { "room": "Cellblock 7", "name": "1945年越獄地道入口", "desc": "包含「光滑威利」在內的12名囚犯曾花一年時間挖出30公尺長地道成功越獄。" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・美食市場與獨立宮歷史區",
+        "events": [
+          {
+            "time": "13:00",
+            "title": "Reading Terminal Market 瑞汀終點市場",
+            "note": "必吃道地費城起司牛肉三明治（Philly Cheesesteak）與各式小吃。",
+            "tag": "food",
+            "tagText": "必吃美食",
+            "map": "Reading Terminal Market",
+            "history": {
+              "points": [
+                "開業於1893年，最初設於瑞汀鐵路公司總站的高架火車月台下方，讓農民能直接將新鮮農產運進市中心販售。",
+                "是美國歷史最悠久且持續營運至今的室內公共農夫市場之一。"
+              ],
+              "links": [
+                { "text": "🥖 瑞汀終點市場百年歷史", "url": "https://readingterminalmarket.org/about/history/" }
+              ]
+            }
+          },
+          {
+            "time": "14:30",
+            "title": "自由鐘 Liberty Bell",
+            "note": "從市場步行約 15 分鐘或搭公車 8 分鐘抵達。",
+            "map": "Liberty Bell Philadelphia",
+            "history": {
+              "points": [
+                "1752年鑄造於英國倫敦，鐘身刻有《聖經》經文：「向全地一切居民宣告自由」。",
+                "1776年7月8日曾鳴鐘召集費城民眾聆聽《獨立宣言》首次公開宣讀；著名的裂痕在19世紀初期出現，1846年為紀念華盛頓誕辰敲響時裂痕擴大，自此不再敲擊。"
+              ],
+              "links": [
+                { "text": "🔔 維基百科：自由鐘", "url": "https://zh.wikipedia.org/zh-tw/%E8%87%AA%E7%94%B1%E9%92%9F" }
+              ]
+            }
+          },
+          {
+            "time": "15:00",
+            "title": "獨立宮 Independence Hall 導覽",
+            "note": "已預約 20 分鐘導覽。結束後順遊外觀：Old City Hall、美國第一銀行 (First Bank of the US)。",
+            "tag": "book",
+            "tagText": "已預約 15:00",
+            "map": "Independence Hall Philadelphia",
+            "history": {
+              "points": [
+                "美國誕生地與聯合國世界文化遺產！1776年《獨立宣言》與1787年《美國憲法》皆在此建築的議事廳內辯論並簽署通過。",
+                "旁邊的美國第一銀行（1795年建）由首任財政部長亞歷山大·漢密爾頓推動成立，是美國現代金融體系的起點。"
+              ],
+              "links": [
+                { "text": "🇺🇸 維基百科：美國獨立宮", "url": "https://zh.wikipedia.org/zh-tw/%E7%8B%AC%E7%AB%8B%E5%AE%AB_(%E8%B4%B9%E5%9F%8E)" }
+              ]
+            }
+          },
+          {
+            "time": "16:15",
+            "title": "艾佛爾斯小巷 Elfreth's Alley",
+            "note": "步行前往美國最古老的連續居住住宅街道拍照。",
+            "map": "Elfreth's Alley Museum",
+            "history": {
+              "points": [
+                "開闢於1703年，擁有32棟建於1720年代至1830年代的喬治亞與聯邦風格紅磚排屋。",
+                "是全美國歷史最悠久、且至今仍有人實際居住的住宅街道，早期居民多為造船工匠、鐵匠與玻璃吹製師。"
+              ],
+              "links": [
+                { "text": "🏘️ 艾佛爾斯小巷歷史故事", "url": "https://www.elfrethsalley.org/history" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・里滕豪斯廣場晚餐",
+        "events": [
+          {
+            "time": "18:30",
+            "title": "Rittenhouse Square 晚餐",
+            "note": "可先回飯店稍微休息暖身，晚上再前往優雅的里滕豪斯廣場周邊用餐。",
+            "tag": "food",
+            "tagText": "晚餐",
+            "map": "Rittenhouse Square Philadelphia",
+            "history": {
+              "points": [
+                "費城創始人威廉·佩恩在1682年規劃費城城市藍圖時所設計的五大原始公共廣場之一，以美國天文學家大衛·里滕豪斯命名。"
+              ],
+              "links": [
+                { "text": "🌳 維基百科：里滕豪斯廣場", "url": "https://en.wikipedia.org/wiki/Rittenhouse_Square" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 5",
+    "date": "12/23 (三)",
+    "city": "費城 → 德拉瓦免稅購物 → 紐約",
+    "summary": "租車前往德拉瓦州免稅 Outlet 大血拚，晚上搭火車返回紐約！",
+    "periods": [
+      {
+        "name": "上午・租車前進免稅州購物",
+        "events": [
+          {
+            "time": "09:00",
+            "title": "飯店 Check-out → 前往 30 街車站租車",
+            "note": "辦理退房並前往 Philadelphia 30th Street Station 取車。",
+            "tag": "trans",
+            "tagText": "租車自駕",
+            "map": "30th Street Station Philadelphia"
+          },
+          {
+            "time": "10:00",
+            "title": "開車前往 Christiana Mall 血拚",
+            "note": "前往德拉瓦州（Delaware）享受全州免消費稅購物！",
+            "map": "Christiana Mall Newark DE",
+            "history": {
+              "points": [
+                "德拉瓦州是全美僅有的五個「免銷售稅（0% Sales Tax）」州之一，也是美國歷史上第一個批准《美國憲法》的州（被稱為「第一州 The First State」）。"
+              ],
+              "links": [
+                { "text": "🛍️ 維基百科：德拉瓦州小百科", "url": "https://zh.wikipedia.org/zh-tw/%E7%89%B9%E6%8B%89%E5%8D%8E%E5%B7%9E" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・還車與準備回紐約",
+        "events": [
+          {
+            "time": "15:30",
+            "title": "最晚 15:30 從商場出發回費城",
+            "note": "預留充足車程避免塞車，16:30 若有時間可去 Reading Terminal Market 買晚餐上車吃。",
+            "map": "Reading Terminal Market"
+          },
+          {
+            "time": "17:00",
+            "title": "還車 → 18:00 車站等車",
+            "note": "17:00 準時還車。18:00 在費城車站候車（行李多可善用車站紅帽搬運服務 Red Cap）。",
+            "map": "30th Street Station Philadelphia"
+          }
+        ]
+      },
+      {
+        "name": "晚上・返回紐約與領取行李",
+        "events": [
+          {
+            "time": "18:50 - 20:12",
+            "title": "火車：費城 → New York Penn Station",
+            "note": "抵達紐約後先去領取 Day 1 寄放的大件行李（Radical Storage）。",
+            "tag": "trans",
+            "tagText": "火車移動",
+            "map": "Penn Station New York"
+          },
+          {
+            "time": "20:45",
+            "title": "搭地鐵前往 Queens Plaza 住宿",
+            "note": "注意：領完行李走回車站大廳再下地鐵（才有電梯！）。搭乘地鐵 E 線至 Queens Plaza 辦理入住。",
+            "tag": "trans",
+            "tagText": "走大廳搭電梯",
+            "map": "Queens Plaza Subway Station"
+          },
+          {
+            "time": "21:30",
+            "title": "超市補給 & 附近晚餐",
+            "note": "可先逛 City Acres Market 超市，晚餐吃 Court Square Diner 或附近隨意吃。",
+            "tag": "food",
+            "tagText": "超市/晚餐",
+            "map": "Court Square Diner LIC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 6",
+    "date": "12/24 (四)",
+    "city": "紐約（平安夜）",
+    "summary": "中央車站手工市集、紐約公共圖書館、豬肉湯飯與華盛頓廣場聖誕頌歌。",
+    "periods": [
+      {
+        "name": "上午・中城文青巡禮",
+        "events": [
+          {
+            "time": "09:30",
+            "title": "中央車站聖誕市集 Grand Central Terminal",
+            "note": "逛逛充滿節慶氛圍的室內手工藝市集。",
+            "map": "Grand Central Terminal",
+            "history": {
+              "points": [
+                "1913年啟用，擁有全球最多月台（44座月台、67條軌道），候車大廳著名的「星空穹頂」其實是左右顛倒的（以神祇從宇宙俯視地球的視角繪製）。",
+                "大廳中央的四面鐘錶盤由貓眼石製成，估值超過千萬美元；B1 美食街外還有神奇的「回音廊（Whispering Gallery）」。"
+              ],
+              "links": [
+                { "text": "✨ 維基百科：紐約大中央總站", "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E4%B8%AD%E5%A4%AE%E7%B8%BD%E7%AB%99" }
+              ]
+            }
+          },
+          {
+            "time": "10:30",
+            "title": "紐約公共圖書館主館",
+            "note": "Stephen A. Schwarzman Building（平安夜 13:00 提早關門，務必上午參觀）。",
+            "tag": "book",
+            "tagText": "13:00 關門",
+            "map": "New York Public Library Stephen A. Schwarzman Building",
+            "history": {
+              "points": [
+                "1911年落成，門前兩座大理石石獅在1930年代大蕭條時期被紐約市長拉瓜地亞命名為「忍耐（Patience）」與「堅毅（Fortitude）」。",
+                "館內 Rose Main Reading Room 閱覽室曾出現在《明天過後》、《慾望城市》等無數經典電影中。"
+              ],
+              "links": [
+                { "text": "🦁 紐約公共圖書館石獅名字由來", "url": "https://www.nypl.org/help/about-nypl/library-lions" }
+              ]
+            }
+          },
+          {
+            "time": "11:45",
+            "title": "紀伊國屋書店 & Culture Espresso",
+            "note": "逛紐約紀伊國屋（Kinokuniya），並去 Culture Espresso 買必吃現烤軟餅乾！",
+            "tag": "food",
+            "tagText": "必吃軟餅乾",
+            "map": "Culture Espresso New York"
+          }
+        ]
+      },
+      {
+        "name": "下午・韓式豬肉湯飯與西村散步",
+        "events": [
+          {
+            "time": "13:00",
+            "title": "OKDONGSIK New York 豬肉湯飯",
+            "note": "步行約 15 分鐘前往米其林推薦的清澈系韓式豬肉湯飯。",
+            "tag": "food",
+            "tagText": "午餐推薦",
+            "map": "OKDONGSIK New York"
+          },
+          {
+            "time": "14:30",
+            "title": "Fishs Eddy & 聯合廣場聖誕市集",
+            "note": "搭地鐵逛美式復古餐具店 Fishs Eddy，接著逛 Union Square Holiday Market（16:00 結束）。",
+            "map": "Union Square Holiday Market"
+          },
+          {
+            "time": "16:00",
+            "title": "西村散步 & Strand Bookstore",
+            "note": "漫步紐約最有味道的西村街區與著名獨立書店。",
+            "map": "Strand Book Store New York",
+            "history": {
+              "points": [
+                "Strand Bookstore 創立於1927年，是當年第四大道「書街（Book Row）」48家書店中唯一倖存至今的傳奇老店。",
+                "招牌口號是「18英里的書（18 Miles of Books）」，目前實際藏書已超過250萬冊。"
+              ],
+              "links": [
+                { "text": "📖 Strand 書店百年歷史", "url": "https://www.strandbooks.com/about-us" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・平安夜聖誕頌歌與披薩",
+        "events": [
+          {
+            "time": "17:00",
+            "title": "華盛頓廣場公園聖誕頌歌",
+            "note": "在 Washington Square Park 拱門下體驗紐約人齊唱聖誕歌的溫馨平安夜。",
+            "map": "Washington Square Park",
+            "history": {
+              "points": [
+                "公園北側的白色大理石拱門建於1892年，為紀念喬治·華盛頓就職總統100週年，設計靈感源自巴黎凱旋門。",
+                "自1924年起，每年平安夜傍晚都會在拱門下舉辦傳統聖誕頌歌合唱活動，已持續超過百年。"
+              ],
+              "links": [
+                { "text": "🎶 華盛頓廣場拱門與聖誕頌歌傳統", "url": "https://washingtonsqpark.org/about/history/" }
+              ]
+            }
+          },
+          {
+            "time": "18:30",
+            "title": "L’industrie Pizzeria - West Village",
+            "note": "排隊名店超美味薄脆披薩！餐後可找間小酒吧喝一杯，再搭地鐵（約 30 分鐘）回民宿。",
+            "tag": "food",
+            "tagText": "超人氣披薩",
+            "map": "L'industrie Pizzeria West Village"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 7",
+    "date": "12/25 (五)",
+    "city": "紐約（聖誕節）",
+    "summary": "中央公園、第五大道聖誕櫥窗、洛克斐勒觀景台與百老匯《芝加哥》。",
+    "periods": [
+      {
+        "name": "上午・熱狗、軟餅乾與中央公園",
+        "events": [
+          {
+            "time": "10:00",
+            "title": "Gray's Papaya 熱狗 & Levain Bakery",
+            "note": "買經典紐約熱狗與超厚實爆漿 Levain 軟餅乾，帶進中央公園（Central Park）悠閒散步。",
+            "tag": "food",
+            "tagText": "紐約經典小吃",
+            "map": "Levain Bakery Upper West Side",
+            "history": {
+              "points": [
+                "中央公園啟用於1858年，是美國第一座大型都市景觀公園，全園面積約3.41平方公里（比摩納哥公國還大）。",
+                "公園內的每一條道路、湖泊與岩石幾乎都是人工精心開鑿與堆砌而成的景觀工程。"
+              ],
+              "links": [
+                { "text": "🌲 維基百科：紐約中央公園", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9B%AD" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・第五大道與洛克斐勒觀景台",
+        "events": [
+          {
+            "time": "13:00",
+            "title": "聖派翠克大教堂 & 第五大道",
+            "note": "走第五大道感受聖誕節氣氛，參觀 St. Patrick's Cathedral。",
+            "map": "St. Patrick's Cathedral New York",
+            "history": {
+              "points": [
+                "聖派翠克大教堂建於1858至1878年，是全北美最大的哥德復興式天主教主教座堂，與周圍洛克斐勒中心摩天大樓形成強烈古今對比。"
+              ],
+              "links": [
+                { "text": "⛪ 維基百科：紐約聖派翠克大教堂", "url": "https://zh.wikipedia.org/zh-tw/%E8%81%96%E6%B4%BE%E7%BF%A0%E5%85%8B%E5%A4%A7%E6%95%99%E5%A0%82_(%E7%B4%90%E7%B4%84)" }
+              ]
+            }
+          },
+          {
+            "time": "14:30",
+            "title": "Top of The Rock 觀景台",
+            "note": "已預約 14:30 左右登頂（預計停留 2 小時，剛好橫跨下午與黃昏）。",
+            "tag": "book",
+            "tagText": "已預約 14:30",
+            "map": "Top of The Rock"
+          },
+          {
+            "time": "16:30",
+            "title": "第五大道旗艦店 & 聖誕樹點燈夜景",
+            "note": "逛 Nintendo NY、LEGO 旗艦店、M&M'S、LV 展覽；天黑後拍洛克斐勒中心巨型聖誕樹與無線電城音樂廳。",
+            "map": "Rockefeller Center",
+            "history": {
+              "points": [
+                "洛克斐勒聖誕樹傳統始於1931年經濟大蕭條時期，當時建造中心的建築工人在工地旁立起一棵20英尺高的香脂冷杉並用自製飾品裝飾。",
+                "1933年起正式成為紐約每年最重要的冬季點燈盛典，樹頂的施華洛世奇水晶星星重達400公斤。"
+              ],
+              "links": [
+                { "text": "🎄 洛克斐勒聖誕樹的溫暖起源", "url": "https://www.rockefellercenter.com/magazine/arts-culture/history-rockefeller-center-christmas-tree/" }
+              ]
+            }
+          },
+          {
+            "time": "18:00",
+            "title": "布萊恩公園市集 → 時代廣場",
+            "note": "步行至 Bryant Park 逛冬季村，再步行 10 分鐘抵達熱鬧的 Times Square。",
+            "map": "Bryant Park Winter Village"
+          }
+        ]
+      },
+      {
+        "name": "晚上・百老匯音樂劇之夜",
+        "events": [
+          {
+            "time": "20:00",
+            "title": "百老匯：《芝加哥》Chicago",
+            "note": "晚餐隨意吃墊肚子，準時前往 Ambassador Theater 欣賞經典百老匯音樂劇！",
+            "tag": "book",
+            "tagText": "已購票 20:00",
+            "map": "Ambassador Theatre New York",
+            "history": {
+              "points": [
+                "《芝加哥》改編自1920年代芝加哥兩起真實女性謀殺案報導，諷刺當時媒體炒作與名人司法文化。",
+                "1996年復排版本至今已連演超過1萬場，是百老匯歷史上最長壽的美國原創音樂劇！"
+              ],
+              "links": [
+                { "text": "🎭 維基百科：百老匯音樂劇《芝加哥》", "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%9D%E5%8A%A0%E5%93%A5_(%E9%9F%B3%E6%A8%82%E5%8A%87)" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 8",
+    "date": "12/26 (六)",
+    "city": "紐約近郊・Woodbury Outlet",
+    "summary": "節禮日（Boxing Day）整天暢逛美東最大名牌暢貨中心。",
+    "periods": [
+      {
+        "name": "上午・搭巴士前往 Outlet",
+        "events": [
+          {
+            "time": "08:00 - 09:20",
+            "title": "出門搭地鐵 & 麥當勞早餐",
+            "note": "08:20-08:40 搭地鐵進曼哈頓，08:40-09:20 吃麥當勞快速解決早餐。",
+            "map": ""
+          },
+          {
+            "time": "09:30",
+            "title": "搭乘 Woodbury Bus 出發",
+            "note": "請務必提早 15 分鐘（09:15）抵達上車地點報到。",
+            "tag": "trans",
+            "tagText": "接駁巴士",
+            "map": "Port Authority Bus Terminal"
+          }
+        ]
+      },
+      {
+        "name": "下午・全天血拚戰利品",
+        "events": [
+          {
+            "time": "10:30 - 18:30",
+            "title": "Woodbury Common Premium Outlets",
+            "note": "營業時間 10:00~21:00。記得先領取電子優惠券，穿最舒適好走的鞋！",
+            "map": "Woodbury Common Premium Outlets"
+          }
+        ]
+      },
+      {
+        "name": "晚上・滿載而歸",
+        "events": [
+          {
+            "time": "18:30 - 20:00",
+            "title": "搭乘回程巴士返回曼哈頓",
+            "note": "視戰利品多寡決定搭 18:30 或 20:00 班次返回市區。",
+            "tag": "trans",
+            "tagText": "回程巴士",
+            "map": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 9",
+    "date": "12/27 (日)",
+    "city": "紐約（上東區 & 劇院區）",
+    "summary": "古根漢美術館、沈浸式《歌劇魅影》假面舞會與 LIC 河岸夜景。",
+    "periods": [
+      {
+        "name": "上午・螺旋美術館巡禮",
+        "events": [
+          {
+            "time": "10:00",
+            "title": "古根漢美術館 Solomon R. Guggenheim Museum",
+            "note": "09:30 出門。注意：最晚 12:30 一定要離開，以免趕不上下午重頭戲！",
+            "tag": "book",
+            "tagText": "最晚12:30離開",
+            "map": "Solomon R. Guggenheim Museum",
+            "history": {
+              "points": [
+                "由美國建築大師法蘭克·洛伊·萊特（Frank Lloyd Wright）設計，歷時16年於1959年完工，2019年被列入世界文化遺產。",
+                "標誌性的白色混凝土螺旋坡道顛覆了傳統美術館的方盒展廳概念，讓觀眾從頂樓沿著緩坡一路欣賞藝術品走回一樓。"
+              ],
+              "links": [
+                { "text": "🌀 維基百科：所羅門·R·古根漢美術館", "url": "https://zh.wikipedia.org/zh-tw/%E6%89%80%E7%BD%97%E9%97%A8%C2%B7R%C2%B7%E5%8F%A4%E6%A0%B9%E6%B5%B7%E5%A7%86%E7%BE%8E%E6%9C%AF%E9%A6%86" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 1.5~2 小時高效動線（由上而下螺旋漫步）",
+              "route": [
+                "1F 大廳進入後：直接搭乘電梯直達最頂層（6樓 / High Gallery），千萬不要用走的爬上去！",
+                "順著白色螺旋坡道（Rotunda Ramp）由上往下慢慢散步：沿途無階梯障礙，一邊看當期特展，一邊從不同高度俯瞰中央採光天窗。",
+                "途經附屬側翼展廳（Thannhauser Gallery）：務必拐進這間常設展廳，這裡收藏了最經典的印象派與現代藝術大師真跡！",
+                "回到 1F 中庭地面：從底部仰望整個白色螺旋結構並拍下經典建築照。"
+              ],
+              "highlightsTitle": "🎨 必看常設與代表名作（Thannhauser 館藏）",
+              "highlights": [
+                { "room": "Thannhauser 展廳", "name": "梵谷《聖雷米的山脈》Mountains at Saint-Rémy（1889）", "desc": "梵谷在聖雷米療養院時期創作，厚重旋轉的藍綠色筆觸展現強烈內心張力。" },
+                { "room": "Thannhauser 展廳", "name": "畢卡索《熨衣婦》Woman Ironing（1904）", "desc": "畢卡索「藍色時期」代表作，纖細疲憊的身影深刻描繪底層勞工的艱辛。" },
+                { "room": "Thannhauser 展廳", "name": "馬奈《鏡前》Before the Mirror（1876）", "desc": "大膽奔放的筆觸捕捉女子背影與鏡中倒影，是啟發印象派的重要先驅之作。" },
+                { "room": "常設典藏", "name": "康丁斯基《第八號構成》Composition 8（1923）", "desc": "古根漢擁有全球最豐富的康丁斯基抽象畫收藏，幾何圓形與線條宛如視覺交響樂。" }
+              ],
+              "links": [
+                { "text": "🌀 官網參觀攻略與免費語音導覽", "url": "https://www.guggenheim.org/plan-your-visit/ideas-for-your-visit" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・沈浸式劇場《Masquerade》",
+        "events": [
+          {
+            "time": "12:30",
+            "title": "午餐：The New York Hot Dog King",
+            "note": "快速吃熱狗。若 12:45 前沒辦法吃到，請直接搭地鐵前往報到！",
+            "tag": "food",
+            "tagText": "快速午餐",
+            "map": "The New York Hot Dog King"
+          },
+          {
+            "time": "13:30 - 15:45",
+            "title": "歌劇魅影假面舞會 Masquerade",
+            "note": "13:30 抵達報到，13:45 正式開演至 15:45。結束後看體力可先回民宿換輕便衣服。",
+            "tag": "book",
+            "tagText": "重要場次 13:30報到",
+            "map": "Masquerade NYC",
+            "history": {
+              "points": [
+                "由百老匯《歌劇魅影》原班團隊與安德魯·洛伊·韋伯授權打造的全新大型沈浸式劇場體驗。",
+                "觀眾戴上面具穿梭於多層樓的巴黎歌劇院地下迷宮與華麗舞會場景中，近距離參與魅影與克莉絲汀的故事。"
+              ],
+              "links": [
+                { "text": "🎭 Masquerade NYC 官方介紹", "url": "https://masqueradenyc.com/" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・LIC 河畔夜景與採買",
+        "events": [
+          {
+            "time": "18:30",
+            "title": "LIC 河岸夜景 & 逛 Target",
+            "note": "晚餐隨意吃，欣賞長島市眺望曼哈頓的無敵夜景，並到 Target 採買隔天登島的午餐（三明治等好攜帶食物）。",
+            "map": "Gantry Plaza State Park",
+            "history": {
+              "points": [
+                "Gantry Plaza 保留了19世紀末用來將火車車廂裝卸上渡輪的巨大鐵道橋吊（Gantries）與歷史百事可樂霓虹招牌。"
+              ],
+              "links": [
+                { "text": "🌃 維基百科：Gantry Plaza 州立公園", "url": "https://en.wikipedia.org/wiki/Gantry_Plaza_State_Park" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 10",
+    "date": "12/28 (一)",
+    "city": "紐約（下曼哈頓 & 自由女神）",
+    "summary": "登島近距離看自由女神、911 博物館、華爾街銅牛與百年煙燻牛肉。",
+    "periods": [
+      {
+        "name": "上午・自由女神與埃利斯島",
+        "events": [
+          {
+            "time": "07:30",
+            "title": "搭地鐵前往砲台公園 Battery Park",
+            "note": "車程約 40 分鐘，預計 08:00 左右抵達安檢排隊。",
+            "tag": "trans",
+            "tagText": "早起出發",
+            "map": "Battery Park New York"
+          },
+          {
+            "time": "09:15 - 13:30",
+            "title": "搭船登島：自由女神 & 埃利斯島移民博物館",
+            "note": "已預約 09:15 船班。在島上享用自備午餐，接著參觀移民博物館（約 1 小時），13:30 返回曼哈頓。",
+            "tag": "book",
+            "tagText": "已預約 09:15",
+            "map": "Statue of Liberty",
+            "history": {
+              "points": [
+                "自由女神像是1886年法國贈予美國建國百週年的禮物，內部鐵骨結構由設計巴黎艾菲爾鐵塔的居斯塔夫·艾菲爾打造。",
+                "女神右腳踩著斷裂的鐵鍊象徵廢除奴隸制與掙脫暴政；外部銅皮因氧化而從原本的紅褐色變成今日的藍綠色。",
+                "埃利斯島（Ellis Island）在1892至1954年間是美國最繁忙的移民檢查站，超過1,200萬名歐洲移民由此踏上美國土地。"
+              ],
+              "links": [
+                { "text": "🗽 維基百科：自由女神像", "url": "https://zh.wikipedia.org/zh-tw/%E8%87%AA%E7%94%B1%E5%A5%B3%E7%A5%9E%E5%83%8F" },
+                { "text": "🚢 維基百科：埃利斯島移民史", "url": "https://zh.wikipedia.org/zh-tw/%E5%9F%83%E5%88%A9%E6%96%AF%E5%B2%9B" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 雙島登島動線（自由島 → 埃利斯島移民博物館）",
+              "route": [
+                "第一站・自由島（Liberty Island）：下船先沿著海濱步道逆時針拍自由女神正面與曼哈頓天際線合影。",
+                "自由女神博物館（Statue of Liberty Museum）：島上免費參觀，看1:1等比例複製的女神臉部與腳掌模型。",
+                "搭渡輪前往第二站・埃利斯島（Ellis Island）：進入紅磚主樓1樓「行李室（Baggage Room）」看當年移民堆成山的皮箱。",
+                "2樓「登記大廳（Registry Room / Great Hall）」：感受挑高拱頂大廳，想像當年移民排隊接受6秒鐘健康與身分盤查的緊張氣氛。"
+              ],
+              "highlightsTitle": "🗽 必看歷史展品",
+              "highlights": [
+                { "room": "自由島博物館", "name": "原始火炬（Original Torch，1886）", "desc": "1984年整修時換下的百年原始鍍金銅製火炬真品，近看極具震撼力。" },
+                { "room": "埃利斯島 2F", "name": "登記大廳與醫療檢查展區", "desc": "展示當年醫生用粉筆在移民外套上做健康記號（如 H 代表心臟、E 代表眼疾）的歷史文物。" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・911 紀念館與華爾街",
+        "events": [
+          {
+            "time": "14:15",
+            "title": "9/11 國家紀念博物館",
+            "note": "已預約入場，深刻感受紐約歷史。",
+            "tag": "book",
+            "tagText": "已預約",
+            "map": "9/11 Memorial & Museum",
+            "history": {
+              "points": [
+                "紀念池「反思池（Reflecting Absence）」建於原世貿中心雙子星大樓的地基原址上，四周青銅欄杆鐫刻著2,983名罹難者姓名。",
+                "博物館內保留了當年世貿大樓抵擋哈德遜河河水湧入的原始地下連續壁（Slurry Wall）與最後一根運離現場的鋼柱。"
+              ],
+              "links": [
+                { "text": "🕊️ 9/11 國家紀念博物館官網", "url": "https://www.911memorial.org/" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 1.5~2 小時參觀路線（地面紀念池 → 地下原址展廳）",
+              "route": [
+                "地面戶外廣場：先繞行南北兩座巨型瀑布反思池，尋找刻有消防員與民眾姓名的青銅銘牌（遇難者生日當天會插上一朵白玫瑰）。",
+                "進入博物館搭電扶梯向下至「基岩層（Bedrock Level，地下21公尺）」：沿途經過受損的「倖存者階梯（Survivors' Stairs）」。",
+                "紀念廳（Memorial Hall）：藍色馬賽克牆面拼貼出2,983種不同深淺的藍色，象徵當天早晨萬里無雲的天空。",
+                "歷史主展廳（Historical Exhibition，北塔原址）：按時間軸完整重現2001年9月11日當天的事件經過與救援故事（展廳內禁止拍照）。"
+              ],
+              "highlightsTitle": "🕊️ 必看歷史遺物",
+              "highlights": [
+                { "room": "基礎大廳 Foundation Hall", "name": "最後一根鋼柱（The Last Column）", "desc": "高達11公尺的鋼柱，佈滿救援人員、消防隊與家屬寫下的紀念簽名與徽章。" },
+                { "room": "基岩層", "name": "地下連續壁（Slurry Wall）與扭曲鋼梁", "desc": "在雙子星倒塌後依然死守擋住哈德遜河水的原始擋土牆，以及從撞擊樓層保留下來的扭曲鋼結構。" }
+              ]
+            }
+          },
+          {
+            "time": "16:30",
+            "title": "華爾街銅牛、紐約證交所、無畏女孩",
+            "note": "步行串聯下曼哈頓金融區三大必拍地標。",
+            "map": "Charging Bull New York",
+            "history": {
+              "points": [
+                "華爾街銅牛由義大利藝術家 Arturo Di Modica 在1987年股災後自費打造，1989年12月半夜偷偷運到紐約證交所門前作為聖誕禮物，象徵美國經濟復甦的力量。"
+              ],
+              "links": [
+                { "text": "🐂 維基百科：華爾街銅牛游擊藝術史", "url": "https://zh.wikipedia.org/zh-tw/%E5%8D%8E%E5%B0%94%E8%A1%97%E9%93%9C%E7%89%9B" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・百年燻牛肉與缺德舅超市",
+        "events": [
+          {
+            "time": "18:30",
+            "title": "晚餐：Katz's Delicatessen",
+            "note": "朝聖電影《當哈利碰上莎莉》百年猶太熟食店，必點招牌煙燻牛肉三明治（Pastrami）！",
+            "tag": "food",
+            "tagText": "百年必吃名店",
+            "map": "Katz's Delicatessen",
+            "history": {
+              "points": [
+                "創立於1888年，是紐約下東區最古老的猶太熟食店。二戰期間曾推出「寄一塊薩拉米香腸給在軍中的兒子（Send a Salami to Your Boy in the Army）」口號聞名全美。",
+                "1989年電影《當哈利碰上莎莉》經典餐廳戲份即在此拍攝，店內至今仍掛著「Where Harry met Sally... hope you have what she had!」的指示牌。"
+              ],
+              "links": [
+                { "text": "🥪 Katz's 百年老店與電影故事", "url": "https://katzsdelicatessen.com/history" }
+              ]
+            }
+          },
+          {
+            "time": "20:00",
+            "title": "逛 Trader Joe's 採買",
+            "note": "回民宿前逛逛超好買的 Trader Joe's（營業至 21:00）。",
+            "map": "Trader Joe's Long Island City"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 11",
+    "date": "12/29 (二)",
+    "city": "紐約（大都會 & SoHo 蘇活區）",
+    "summary": "世界三大博物館之一大都會、Shake Shack 創始店與蘇活區質感逛街。",
+    "periods": [
+      {
+        "name": "上午・大都會藝術博物館",
+        "events": [
+          {
+            "time": "10:00 - 13:30",
+            "title": "The Metropolitan Museum of Art 大都會博物館",
+            "note": "09:30 出門，預計參觀 3~4 小時。小撇步：記得帶手機耳機，可免費連官網聽中文語音導覽！",
+            "map": "The Metropolitan Museum of Art",
+            "history": {
+              "points": [
+                "創立於1870年，與大英博物館、羅浮宮並列世界三大博物館，館藏橫跨人類五千年藝術史、超過200萬件珍品。",
+                "鎮館之寶包括整座從埃及搬遷重組的「丹鐸神廟（Temple of Dendur）」、梵谷《戴草帽的自畫像》與葛飾北齋《神奈川沖浪裏》。"
+              ],
+              "links": [
+                { "text": "🏛️ 維基百科：大都會藝術博物館", "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E9%83%BD%E4%BC%9A%E8%89%BA%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 3.5 小時不繞路精華路線（1F 古文明 → 2F 歐洲名畫與亞洲庭園）",
+              "route": [
+                "1F 右側・埃及藝術館（Gallery 100 → 131）：從門口向右轉一路直走到底，直接抵達落地窗旁的「丹鐸神廟」。",
+                "1F 左側・希臘羅馬雕塑庭院（Gallery 154–162）：欣賞古典大理石雕塑與羅馬壁畫。",
+                "1F 後方・美國翼（American Wing，Gallery 745 & 760）：看《華盛頓橫渡德拉瓦河》巨幅油畫與萊特設計的草原風格客廳。",
+                "上 2F・19世紀歐洲繪畫（Gallery 800–825）：大都會最精華展區！看梵谷、莫內、雷諾瓦、竇加、維梅爾真跡。",
+                "2F 亞洲藝術館（Gallery 217）：到仿蘇州網師園打造的「明軒（Astor Chinese Garden Court）」坐下來歇腳看錦鯉。"
+              ],
+              "highlightsTitle": "🎨 必看十大鎮館名作",
+              "highlights": [
+                { "room": "1F Gallery 131", "name": "埃及《丹鐸神廟》Temple of Dendur", "desc": "西元前15年羅馬皇帝奧古斯都所建，整座神廟從尼羅河畔搬進玻璃帷幕中，是拍照最美地標。" },
+                { "room": "1F Gallery 760", "name": "《華盛頓橫渡德拉瓦河》", "desc": "長達6.4公尺的美國歷史代表名畫，描繪1776年聖誕夜華盛頓率軍突襲的經典瞬間。" },
+                { "room": "2F Gallery 825", "name": "梵谷《戴草帽的自畫像》與《麥田裡的絲柏樹》", "desc": "大都會收藏十餘幅梵谷真跡，旋轉的雲朵與金黃麥田筆觸極具生命力。" },
+                { "room": "2F Gallery 819", "name": "莫內《睡蓮池上的橋》", "desc": "莫內在吉維尼花園晚年創作的經典睡蓮系列。" },
+                { "room": "2F Gallery 632", "name": "維梅爾《持水壺的年輕女子》", "desc": "全球現存僅30多幅的維梅爾真跡之一，窗邊柔和光線細膩動人。" },
+                { "room": "1F Gallery 375", "name": "歐洲武器與盔甲大廳（Arms & Armor）", "desc": "成排中世紀騎士與戰馬全副武裝列隊，男生與軍事迷最愛。" }
+              ],
+              "links": [
+                { "text": "🎧 大都會官網中文語音導覽入口", "url": "https://www.metmuseum.org/visit/plan-your-visit/audio-guide" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "下午・創始店漢堡與紐約大學",
+        "events": [
+          {
+            "time": "14:00",
+            "title": "午餐：Shake Shack 麥迪遜廣場創始店",
+            "note": "在 Shake Shack 全球第一家公園創始店吃漢堡薯條！",
+            "tag": "food",
+            "tagText": "全球創始店",
+            "map": "Shake Shack Madison Square Park",
+            "history": {
+              "points": [
+                "2001年最初只是為了贊助麥迪遜廣場公園藝術裝置而設的臨時熱狗小推車，因大排長龍，2004年正式在公園內開設第一家固定亭子。"
+              ],
+              "links": [
+                { "text": "🍔 Shake Shack 從熱狗推車起家的故事", "url": "https://shakeshack.com/our-story" }
+              ]
+            }
+          },
+          {
+            "time": "15:30",
+            "title": "紐約大學 NYU → SoHo 蘇活區逛街",
+            "note": "順路經過 NYU 散步進入 SoHo：逛 Marimekko、吃 Harbs 千層蛋糕、買 Eileen's Special Cheesecake、拍復古大頭貼 Old Friend Photobooth。",
+            "tag": "food",
+            "tagText": "甜點與選物",
+            "map": "Harbs SoHo",
+            "history": {
+              "points": [
+                "SoHo 是「South of Houston Street（休士頓街以南）」的縮寫，19世紀末曾是紡織工廠與鑄鐵建築（Cast-Iron Architecture）聚落。",
+                "1960至70年代因工廠外移、租金低廉，吸引大量藝術家進駐將廢棄工廠改造成 Loft 畫室，進而演變成今日全球時尚精品聖地。"
+              ],
+              "links": [
+                { "text": "🛍️ 維基百科：紐約蘇活區 SoHo", "url": "https://zh.wikipedia.org/zh-tw/%E8%98%87%E6%B4%BB%E5%8D%80_(%E6%9B%BC%E5%93%88%E9%A0%93)" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・蘇活區晚餐二選一",
+        "events": [
+          {
+            "time": "19:00",
+            "title": "Piccola Cucina Estiatorio 或 Gotham Burger",
+            "note": "想吃道地西西里義大利麵選 Piccola Cucina；想吃美式 Smash Burger 選 Gotham Burger Social Club。",
+            "tag": "food",
+            "tagText": "晚餐推薦",
+            "map": "Piccola Cucina Estiatorio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 12",
+    "date": "12/30 (三)",
+    "city": "紐約（換住宿 & 布魯克林大橋）",
+    "summary": "移動至新住宿、高CP值商業午餐牛排、布魯克林大橋夕陽與爵士樂之夜。",
+    "periods": [
+      {
+        "name": "上午・補給與移動至新住宿",
+        "events": [
+          {
+            "time": "09:30",
+            "title": "Trader Joe's 補貨 → 10:30 移動寄放行李",
+            "note": "退房並將行李移動至新住宿寄放。若有空檔可補去紐約公共圖書館內部（若 Day 6 已去過則可跳過）。",
+            "tag": "trans",
+            "tagText": "更換住宿",
+            "map": "New York Public Library"
+          }
+        ]
+      },
+      {
+        "name": "下午・商業午餐牛排與大橋藍調時刻",
+        "events": [
+          {
+            "time": "12:30",
+            "title": "午餐：Benjamin Prime 商業午餐",
+            "note": "以超划算的商業午餐價格享受紐約頂級乾式熟成牛排！",
+            "tag": "food",
+            "tagText": "高CP值牛排",
+            "map": "Benjamin Prime New York"
+          },
+          {
+            "time": "15:30",
+            "title": "走過布魯克林大橋 (夕陽 + 藍調時刻)",
+            "note": "搭地鐵至曼哈頓端上橋，步行前往布魯克林，一路捕捉夕陽與華燈初上的布魯克林大橋公園美景。",
+            "map": "Brooklyn Bridge Park",
+            "history": {
+              "points": [
+                "1883年5月完工，是當時全球最長的懸索橋，也是第一座使用鋼索建造的懸索橋。",
+                "建造過程充滿傳奇：設計師約翰·羅布林開工前意外身亡，兒子華盛頓因潛水夫病癱瘓在床，最後由媳婦艾蜜莉（Emily Warren Roebling）在床邊傳遞指令並親自監督工程長達11年，成為首位通車跨越該橋的人。"
+              ],
+              "links": [
+                { "text": "🌉 維基百科：布魯克林大橋", "url": "https://zh.wikipedia.org/zh-tw/%E5%B8%83%E9%B2%81%E5%85%8B%E6%9E%97%E5%A4%A7%E6%A1%A5" },
+                { "text": "👩‍🔧 幕後女英雄艾蜜莉·羅布林的故事", "url": "https://www.nyhistory.org/blogs/emily-warren-roebling-and-the-making-of-the-brooklyn-bridge" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・傳奇爵士俱樂部",
+        "events": [
+          {
+            "time": "19:00 - 20:15",
+            "title": "Birdland Jazz Club 爵士樂演出",
+            "note": "17:30 開門入場（可點餐飲），19:00 準時享受紐約最經典的現場爵士樂表演！",
+            "tag": "book",
+            "tagText": "爵士之夜 19:00",
+            "map": "Birdland Jazz Club New York",
+            "history": {
+              "points": [
+                "1949年創立，以綽號「Yardbird（菜鳥）」的咆勃爵士樂薩克斯風傳奇大師查理·帕克（Charlie Parker）命名。",
+                "邁爾士·戴維斯（Miles Davis）、約翰·柯川（John Coltrane）等爵士巨匠都曾在此留下經典現場錄音。"
+              ],
+              "links": [
+                { "text": "🎷 維基百科：Birdland 爵士俱樂部", "url": "https://en.wikipedia.org/wiki/Birdland_(New_York_jazz_club)" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 13",
+    "date": "12/31 (四)",
+    "city": "紐約（跨年夜 New Year's Eve）",
+    "summary": "百年牛排館、DUMBO 經典曼哈頓大橋打卡、渡輪航行與迎接 2027 跨年！",
+    "periods": [
+      {
+        "name": "上午・跨年夜悠閒開啟",
+        "events": [
+          {
+            "time": "10:00",
+            "title": "睡飽起床準備迎接跨年夜",
+            "note": "今天晚睡，早上養精蓄銳。",
+            "map": ""
+          }
+        ]
+      },
+      {
+        "name": "下午・牛排午餐與 DUMBO 漫步",
+        "events": [
+          {
+            "time": "12:30",
+            "title": "Peter Luger 或 Gallagher’s Steakhouse",
+            "note": "優先鎖定兩大名店商業午餐；若跨年夜無提供商午，則改去 Time Out Market New York 自由覓食。",
+            "tag": "food",
+            "tagText": "頂級牛排/美食市集",
+            "map": "Time Out Market New York",
+            "history": {
+              "points": [
+                "Peter Luger 創立於1887年布魯克林威廉斯堡，以獨特的乾式熟成工藝與熱瓷盤滋滋作響的紅屋牛排（Porterhouse）聞名全美（注意：僅收現金或美國簽帳卡）。",
+                "Gallagher's 創立於1927年禁酒令時期，最初是百老匯明星聚集的地下酒吧（Speakeasy），店門口設有著名的玻璃肉品乾式熟成室。"
+              ],
+              "links": [
+                { "text": "🥩 維基百科：Peter Luger 百年牛排館", "url": "https://en.wikipedia.org/wiki/Peter_Luger_Steak_House" }
+              ]
+            }
+          },
+          {
+            "time": "14:30",
+            "title": "DUMBO 拍照 & Brooklyn Ice Cream Factory",
+            "note": "拍攝經典紅磚巷弄與曼哈頓大橋同框照（Washington St），吃手工冰淇淋，接著從 Brooklyn Bridge Lookout 搭渡輪返回曼哈頓！",
+            "tag": "trans",
+            "tagText": "渡輪體驗",
+            "map": "DUMBO Manhattan Bridge View",
+            "history": {
+              "points": [
+                "DUMBO 是「Down Under the Manhattan Bridge Overpass（曼哈頓大橋高架橋下方）」的縮寫，19世紀曾是厚紙板箱工廠區（紙箱正是1870年代在此發明的！）。",
+                "Washington St 的紅磚倉庫與遠方曼哈頓大橋橋塔完美對齊的構圖，因電影《四海兄弟》與《花邊教主》取景而成為全球經典打卡點。"
+              ],
+              "links": [
+                { "text": "📸 維基百科：布魯克林 DUMBO 區", "url": "https://zh.wikipedia.org/zh-tw/%E5%B8%83%E9%B2%81%E5%85%8B%E6%9E%97%E4%B8%B9%E6%B3%A2" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・跨年倒數派對",
+        "events": [
+          {
+            "time": "17:00",
+            "title": "買晚餐 LOS TACOS No.1 → 18:00 回民宿",
+            "note": "跨年夜餐廳易客滿且交通管制多，買超好吃的現做塔可回民宿休息、吃晚餐。",
+            "tag": "food",
+            "tagText": "必吃塔可",
+            "map": "LOS TACOS No.1"
+          },
+          {
+            "time": "22:00",
+            "title": "出發跨年倒數・迎接 2027！",
+            "note": "穿最保暖的衣物出門感受紐約跨年氛圍，Happy New Year！",
+            "map": "",
+            "history": {
+              "points": [
+                "時代廣場跨年降球儀式始於1907年12月31日，由《紐約時報》老闆阿道夫·奧克斯為了慶祝報社新總部大樓（One Times Square）落成而創辦。",
+                "第一顆跨年球重318公斤，由鐵和木頭製成並裝有100顆25瓦燈泡；自1907年以來僅在1942和1943年因二戰燈火管制而暫停。"
+              ],
+              "links": [
+                { "text": "🎊 時代廣場百年跨年降球歷史", "url": "https://www.timessquarenyc.org/times-square-new-years-eve/nye-history-times-square-ball" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 14",
+    "date": "01/01 (五)",
+    "city": "紐約（元旦・雀兒喜 & 高線公園）",
+    "summary": "元旦睡到自然醒、無畏號航空母艦、雀兒喜市場與高線公園散步。",
+    "periods": [
+      {
+        "name": "上午・元旦慢活早午餐",
+        "events": [
+          {
+            "time": "10:00 - 12:00",
+            "title": "睡到自然醒 & 元旦早午餐",
+            "note": "跨年隔天不趕行程，找一間元旦有營業的餐廳或自己在民宿做早餐，12:00 吃飽再出門。",
+            "map": ""
+          }
+        ]
+      },
+      {
+        "name": "下午・航空母艦博物館",
+        "events": [
+          {
+            "time": "12:30",
+            "title": "無畏號海空暨太空博物館 Intrepid Museum",
+            "note": "步行前往哈德遜河畔，登上真實退役航空母艦參觀協和號與太空梭。",
+            "map": "Intrepid Museum New York",
+            "history": {
+              "points": [
+                "無畏號（USS Intrepid）於1943年服役，參與過二戰太平洋雷伊泰灣海戰、越戰，並曾擔任NASA水星計畫與雙子星計畫的太空艙打撈救援艦。",
+                "飛行甲板與展館內珍藏著美國第一架太空梭原型機「企業號（Enterprise）」、黑鳥偵察機（SR-71）與英航協和號超音速客機。"
+              ],
+              "links": [
+                { "text": "🛩️ 維基百科：無畏號海空暨太空博物館", "url": "https://zh.wikipedia.org/zh-tw/%E6%97%A0%E7%95%8F%E5%8F%B7%E6%B5%B7%E7%A9%BA%E6%9A%A8%E5%A4%AA%E7%A9%BA%E5%8D%9A%E7%89%A9%E9%A6%86" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 2 小時登艦動線（機庫甲板 → 飛行甲板 → 太空梭館）",
+              "route": [
+                "機庫甲板（Hangar Deck）：登艦先看艦體歷史、互動飛行模擬器以及真實水星計畫太空艙。",
+                "飛行甲板（Flight Deck）：走上露天甲板近距離與20多架經典戰機合影（注意哈德遜河畔風大保暖），可順登艦島艦橋（Bridge）看船長指揮室。",
+                "太空梭展館（Space Shuttle Pavilion）：位於飛行甲板尾端，一睹巨大「企業號太空梭」全貌。",
+                "86號碼頭旁：若不趕時間可順道登艦參觀冷戰時期美軍戰略導彈潛艦「咆哮者號（USS Growler）」。"
+              ],
+              "highlightsTitle": "🛩️ 必看鎮艦飛行器",
+              "highlights": [
+                { "room": "太空梭展館", "name": "NASA 企業號太空梭（Space Shuttle Enterprise）", "desc": "美國第一架太空梭原型機，為NASA日後太空梭任務鋪路的傳奇航天器。" },
+                { "room": "飛行甲板", "name": "洛克希德 A-12 黑鳥偵察機", "desc": "最高時速超過3馬赫（約3,500公里）的冷戰傳奇超音速高空偵察機。" },
+                { "room": "86號碼頭", "name": "英航協和號超音速客機（Concorde）", "desc": "曾創下倫敦飛紐約僅2小時52分59秒的世界紀錄。" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・雀兒喜市場與哈德遜廣場",
+        "events": [
+          {
+            "time": "15:30",
+            "title": "Chelsea Market & Artists & Fleas 文創市集",
+            "note": "在雀兒喜市場吃龍蝦或各式美食，順逛旁邊的獨立設計師市集。",
+            "tag": "food",
+            "tagText": "美食與市集",
+            "map": "Chelsea Market",
+            "history": {
+              "points": [
+                "建築前身為1890年代的國家餅乾公司（Nabisco）工廠，世界著名的「Oreo 奧利奧夾心餅乾」就是1912年在這裡研發並生產出來的！"
+              ],
+              "links": [
+                { "text": "🍪 Oreo 餅乾誕生於雀兒喜市場的故事", "url": "https://www.chelseamarket.com/about" }
+              ]
+            }
+          },
+          {
+            "time": "17:30",
+            "title": "High Line 高線公園 → Hudson Yards",
+            "note": "沿著廢棄高架鐵道改造的空中公園散步（若太冷可改搭車），走到 Hudson Yards 拍大松果（The Vessel），晚上回民宿整理行李。",
+            "map": "Hudson Yards New York",
+            "history": {
+              "points": [
+                "高線公園（High Line）前身是1934年建成的紐約中央鐵路西區高架貨運支線，1980年停駛後一度面臨拆除命運。",
+                "在當地居民與非營利組織奔走下，2009年改造成全長2.3公里的空中綠色步道，成為全球舊鐵道都市再生的典範。"
+              ],
+              "links": [
+                { "text": "🌿 維基百科：紐約高線公園", "url": "https://zh.wikipedia.org/zh-tw/%E9%AB%98%E7%BA%BF%E5%85%AC%E5%9B%AD" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 15",
+    "date": "01/02 (六)",
+    "city": "紐約 → 甘迺迪機場 JFK",
+    "summary": "最後一天採買衝刺！MoMA 現代藝術博物館、中城玩具店與中央車站。",
+    "periods": [
+      {
+        "name": "上午・退房寄放行李",
+        "events": [
+          {
+            "time": "11:00",
+            "title": "辦理退房並寄放行李",
+            "note": "確認所有戰利品與護照證件都已打包妥當。",
+            "map": ""
+          }
+        ]
+      },
+      {
+        "name": "下午・MoMA 與中城最後巡禮",
+        "events": [
+          {
+            "time": "11:30",
+            "title": "MoMA 現代藝術博物館",
+            "note": "欣賞梵谷《星夜》、莫內《睡蓮》等現代藝術大師真跡。",
+            "map": "The Museum of Modern Art MoMA",
+            "history": {
+              "points": [
+                "1929年由艾比·奧爾德里奇·洛克斐勒（Abby Aldrich Rockefeller）與兩位女性藝術贊助人共同創立，是全球首座專注於現代與當代藝術的博物館。",
+                "鎮館名作包括梵谷《星夜》、畢卡索《亞維農的少女》、達利《記憶的永恆》與安迪·沃荷《康寶濃湯罐頭》。"
+              ],
+              "links": [
+                { "text": "🎨 維基百科：紐約現代藝術博物館 MoMA", "url": "https://zh.wikipedia.org/zh-tw/%E7%8E%B0%E4%BB%A3%E8%89%BA%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86" }
+              ]
+            },
+            "museumGuide": {
+              "routeTitle": "🚶 建議 2 小時精華動線（由上而下：5F 經典大師 → 4F 普普與抽象表現 → 2F 商店）",
+              "route": [
+                "入場直接搭東側電梯上 5F（1880s–1940s 現代藝術開端）：整座美術館含金量最高的一層，梵谷、莫內、畢卡索、達利全都在這層！",
+                "從 501 展廳開始順著動線逛完 5 樓後，搭電扶梯下至 4F（1940s–1970s）：看安迪·沃荷《康寶濃湯罐頭》與波洛克滴畫。",
+                "若還有體力可快速瀏覽 3F（建築與設計經典家具）與 2F（當代藝術），最後別錯過 2F 或 B1 的 MoMA Design Store 買設計小物。"
+              ],
+              "highlightsTitle": "🎨 必看八大鎮館名作",
+              "highlights": [
+                { "room": "5F Gallery 501", "name": "梵谷《星夜》The Starry Night（1889）", "desc": "全球知名度最高的畫作之一，旋轉的深藍夜空與火焰般的柏樹就懸掛在5樓入口第一間展廳。" },
+                { "room": "5F Gallery 502", "name": "畢卡索《亞維農的少女》（1907）", "desc": "打破傳統透視法、開啟立體主義（Cubism）革命的里程碑巨作。" },
+                { "room": "5F Gallery 515", "name": "莫內《睡蓮》巨幅三聯畫（1914–26）", "desc": "長達近13公尺的無邊框巨型睡蓮壁畫，站在畫前彷彿被池水包圍。" },
+                { "room": "5F Gallery 517", "name": "達利《記憶的永恆》軟時鐘（1931）", "desc": "超現實主義最著名作品，軟化融化的懷錶象徵時間在夢境中的扭曲（實際尺寸比想像中小巧精緻）。" },
+                { "room": "5F Gallery 506", "name": "馬諦斯《舞蹈》Dance (I)（1909）", "desc": "僅用紅、藍、綠三色便勾勒出極具律動感的野獸派經典。" },
+                { "room": "4F Gallery 412", "name": "安迪·沃荷《康寶濃湯罐頭》（1962）", "desc": "32幅一字排開的普普藝術代表作，對應當時市售的32種湯品口味。" },
+                { "room": "4F Gallery 401", "name": "傑克遜·波洛克《一：31號》One: Number 31", "desc": "將畫布平鋪地上用滴灑顏料創作的行動繪畫（Action Painting）代表。" }
+              ],
+              "links": [
+                { "text": "🖼️ MoMA 官方必看路線導覽", "url": "https://www.moma.org/visit/itineraries/unmissables" }
+              ]
+            }
+          },
+          {
+            "time": "14:30",
+            "title": "中城逛街 & 中央車站",
+            "note": "逛百年玩具店 FAO Schwarz、Nintendo NEW YORK 補齊伴手禮，最後再看一眼中央車站。",
+            "map": "FAO Schwarz New York",
+            "history": {
+              "points": [
+                "FAO Schwarz 創立於1862年，是美國歷史最悠久的玩具店，電影《飛進未來（Big）》中湯姆·漢克斯用腳彈奏巨型鋼琴的經典橋段即在此店拍攝。"
+              ],
+              "links": [
+                { "text": "🎹 維基百科：FAO Schwarz 百年玩具店", "url": "https://en.wikipedia.org/wiki/FAO_Schwarz" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "晚上・前往機場",
+        "events": [
+          {
+            "time": "21:30",
+            "title": "取行李・專車接送前往 JFK 機場",
+            "note": "預留充裕時間前往甘迺迪機場辦理登機與退稅/託運。",
+            "tag": "trans",
+            "tagText": "機場接送",
+            "map": "John F. Kennedy International Airport"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 16",
+    "date": "01/03 (日)",
+    "city": "飛行途中",
+    "summary": "凌晨班機起飛，跨越國際換日線返回台灣。",
+    "periods": [
+      {
+        "name": "凌晨・搭機返台",
+        "events": [
+          {
+            "time": "00:50",
+            "title": "飛機起飛返回台灣",
+            "note": "在機上好好補眠休息，整理這半個月的精彩照片！",
+            "map": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Day 17",
+    "date": "01/04 (一)",
+    "city": "抵達台灣",
+    "summary": "平安抵達溫暖的家。",
+    "periods": [
+      {
+        "name": "清晨・平安返抵",
+        "events": [
+          {
+            "time": "06:20",
+            "title": "抵達台灣桃園機場",
+            "note": "歡迎回家！結束美好的美東聖誕跨年之旅。",
+            "map": ""
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const checklists = {
+  "shopping": [],
+  "bookings": [
+    "護照、ESTA 美國電子旅行授權（建議印出紙本備用）",
+    "Day 0 & Day 15 機場專車接送聯絡資訊",
+    "Day 1 & Day 5 紐約 Penn Station 行李寄放憑證 (Radical Storage)",
+    "Amtrak 火車票憑證（NY↔DC、DC→PHL、PHL→NY）",
+    "Day 1 國會圖書館預約憑證（最晚 16:30 入場）",
+    "Day 2 國家檔案博物館預約憑證（15:00）",
+    "Day 3 國會大廈導覽預約憑證（10:40）",
+    "Day 4 費城獨立宮導覽預約憑證（15:00）",
+    "Day 5 費城 30 街租車預約憑證 & 台灣駕照 + 國際駕照",
+    "Day 7 Top of The Rock 觀景台門票（14:30）",
+    "Day 7 百老匯《芝加哥》音樂劇門票（20:00）",
+    "Day 8 Woodbury Outlet 來回巴士車票",
+    "Day 9 歌劇魅影《Masquerade》門票（13:30 報到）",
+    "Day 10 自由女神登島船票（09:15）& 911 博物館門票",
+    "Day 12 Birdland Jazz Club 訂位憑證（19:00）"
+  ],
+  "clothes": [
+    "防風防水羽絨外套或厚羊毛大衣（美東 12 月常在 0°C 以下）",
+    "發熱衣 / 衛生褲（洋蔥式穿法，室內暖氣很強）",
+    "毛帽（務必遮耳朵）、圍巾、可觸控螢幕保暖手套",
+    "極度好走的防滑鞋（每天平均步行 1.5 萬步以上）",
+    "厚羊毛襪多雙、暖暖包（貼式 + 手握式）"
+  ],
+  "misc": [
+    "有線/無線耳機（Day 11 大都會博物館免費語音導覽必備）",
+    "大容量行動電源 & 充電線（低溫手機掉電極快）",
+    "折疊購物袋 / 備用軟袋（Day 5 德拉瓦免稅州 & Day 8 Outlet 血拚用）",
+    "保濕乳液、護唇膏（美東冬季室內暖氣非常乾燥）",
+    "海外回饋高之信用卡（支援 Apple Pay / 感應支付搭紐約地鐵 OMNY）"
+  ]
+};
+
+let currentDayIdx = 0;
+
+function init() {
+  const scroller = document.getElementById('dayScroller');
+  tripData.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-pill' + (idx === 0 ? ' active' : '');
+    btn.id = 'pill-' + idx;
+    const shortDate = item.date.split(' ')[0];
+    btn.innerHTML = '<span class="d-num">' + item.day + '</span><span class="d-date">' + shortDate + '</span>';
+    btn.onclick = () => selectDay(idx);
+    scroller.appendChild(btn);
+  });
+
+  renderChecklists();
+  selectDay(0);
+}
+
+function selectDay(idx) {
+  currentDayIdx = idx;
+  document.querySelectorAll('.day-pill').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+
+  const activePill = document.getElementById('pill-' + idx);
+  if (activePill) {
+    activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  const data = tripData[idx];
+  const container = document.getElementById('itineraryView');
+  
+  let html = '<div class="day-header-card">' +
+      '<div class="day-title-row">' +
+        '<div class="day-title">' + data.day + ' ・ ' + data.date + '</div>' +
+        '<div class="day-city">' + data.city + '</div>' +
+      '</div>' +
+      '<div class="day-summary">' + data.summary + '</div>' +
+    '</div>';
+
+  data.periods.forEach(period => {
+    html += '<div class="period-section"><div class="period-label">' + period.name + '</div>';
+    period.events.forEach(ev => {
+      const mapUrl = ev.map ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.map) : '';
+      const tagHtml = ev.tag ? '<div class="tags"><span class="tag tag-' + ev.tag + '">' + ev.tagText + '</span></div>' : '';
+      const mapBtnHtml = mapUrl ? '<a href="' + mapUrl + '" target="_blank" rel="noopener" class="map-btn">📍 地圖</a>' : '';
+      const timeHtml = ev.time ? '<div class="event-time">' + ev.time + '</div>' : '';
+      const noteHtml = ev.note ? '<div class="event-note">' + ev.note + '</div>' : '';
+      
+      let historyHtml = '';
+      if (ev.history && ev.history.points && ev.history.points.length > 0) {
+        const listItems = ev.history.points.map(pt => '<li>' + pt + '</li>').join('');
+        let linksHtml = '';
+        if (ev.history.links && ev.history.links.length > 0) {
+          linksHtml = '<div class="story-links">' +
+            ev.history.links.map(lk => '<a href="' + lk.url + '" target="_blank" rel="noopener" class="story-link">' + lk.text + ' ↗</a>').join('') +
+          '</div>';
+        }
+        historyHtml = '<details class="history-details">' +
+            '<summary class="history-summary">📜 歷史小故事與看點</summary>' +
+            '<div class="history-content">' +
+              '<ul class="history-list">' + listItems + '</ul>' +
+              linksHtml +
+            '</div>' +
+          '</details>';
+      }
+
+      let guideHtml = '';
+      if (ev.museumGuide) {
+        const mg = ev.museumGuide;
+        const routeItems = mg.route.map(r => '<li>' + r + '</li>').join('');
+        const workItems = mg.highlights.map(w => 
+          '<li><span class="work-room">' + w.room + '</span><strong>' + w.name + '</strong>：' + w.desc + '</li>'
+        ).join('');
+        let mgLinksHtml = '';
+        if (mg.links && mg.links.length > 0) {
+          mgLinksHtml = '<div class="story-links">' +
+            mg.links.map(lk => '<a href="' + lk.url + '" target="_blank" rel="noopener" class="story-link">' + lk.text + ' ↗</a>').join('') +
+          '</div>';
+        }
+        guideHtml = '<details class="guide-details">' +
+            '<summary class="guide-summary">🧭 必看館藏與參觀路線</summary>' +
+            '<div class="guide-content">' +
+              '<div class="guide-section-title">' + mg.routeTitle + '</div>' +
+              '<ol class="route-list">' + routeItems + '</ol>' +
+              '<div class="guide-section-title mt">' + mg.highlightsTitle + '</div>' +
+              '<ul class="history-list">' + workItems + '</ul>' +
+              mgLinksHtml +
+            '</div>' +
+          '</details>';
+      }
+
+      const stackHtml = (historyHtml || guideHtml) ? '<div class="details-stack">' + guideHtml + historyHtml + '</div>' : '';
+
+      html += '<div class="event-card">' +
+          '<div class="event-top">' +
+            '<div>' +
+              timeHtml +
+              '<div class="event-title">' + ev.title + '</div>' +
+            '</div>' +
+            mapBtnHtml +
+          '</div>' +
+          noteHtml +
+          tagHtml +
+          stackHtml +
+        '</div>';
+    });
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  document.getElementById('prevDayBtn').disabled = idx === 0;
+  document.getElementById('nextDayBtn').disabled = idx === tripData.length - 1;
+  document.getElementById('bottomDayIndicator').textContent = data.day + ' (' + data.date.split(' ')[0] + ')';
+}
+
+function changeDay(delta) {
+  const newIdx = currentDayIdx + delta;
+  if (newIdx >= 0 && newIdx < tripData.length) {
+    selectDay(newIdx);
+  }
+}
+
+function switchMode(mode) {
+  const isItin = mode === 'itinerary';
+  const isCheck = mode === 'checklist';
+  const isShop = mode === 'shopping';
+
+  document.getElementById('btn-itinerary').classList.toggle('active', isItin);
+  document.getElementById('btn-checklist').classList.toggle('active', isCheck);
+  document.getElementById('btn-shopping').classList.toggle('active', isShop);
+
+  document.getElementById('itineraryView').classList.toggle('hidden', !isItin);
+  document.getElementById('dayScroller').classList.toggle('hidden', !isItin);
+  document.getElementById('bottomNav').classList.toggle('hidden', !isItin);
+  document.getElementById('checklistView').classList.toggle('hidden', !isCheck);
+  document.getElementById('shoppingView').classList.toggle('hidden', !isShop);
+}
+
+function renderChecklists() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem('usa_trip_checks') || '{}');
+  } catch (e) {}
+  
+  Object.keys(checklists).forEach(cat => {
+    const container = document.getElementById('list-' + cat);
+    if (!container) return;
+    if (checklists[cat].length === 0) {
+      const emptyTip = document.createElement('div');
+      emptyTip.style.cssText = 'font-size:0.85rem; color:var(--text-sub); padding:6px 0; font-style:italic;';
+      emptyTip.textContent = '尚未新增必買項目，之後提供內容即可放入。';
+      container.appendChild(emptyTip);
+      return;
+    }
+    checklists[cat].forEach((text, i) => {
+      const id = cat + '-' + i;
+      const isChecked = !!saved[id];
+      const label = document.createElement('label');
+      label.className = 'check-item' + (isChecked ? ' checked' : '');
+      
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isChecked;
+      cb.onchange = function() { toggleCheck(id, cb); };
+      
+      const span = document.createElement('span');
+      span.textContent = text;
+      
+      label.appendChild(cb);
+      label.appendChild(span);
+      container.appendChild(label);
+    });
+  });
+}
+
+function toggleCheck(id, checkbox) {
+  try {
+    const saved = JSON.parse(localStorage.getItem('usa_trip_checks') || '{}');
+    saved[id] = checkbox.checked;
+    localStorage.setItem('usa_trip_checks', JSON.stringify(saved));
+  } catch (e) {}
+  checkbox.parentElement.classList.toggle('checked', checkbox.checked);
+}
+
+init();
+</script>
+</body>
+</html>
