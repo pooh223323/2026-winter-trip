@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>時報廣場跨年 × 紐約過聖誕 | 美東冬日之旅</title>
+<title>時報廣場跨年 × 紐約過聖誕</title>
 <style>
   :root {
     --bg-color: #FAF8F5;
@@ -626,7 +626,7 @@
 <header>
   <div class="header-top">
     <div>
-      <h1>時報廣場跨年圓夢 × 紐約過聖誕</h1>
+      <h1>時報廣場跨年 × 紐約過聖誕</h1>
       <div class="subtitle" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px;">
         <span>12/18 – 01/04</span>
         <button type="button" class="weather-pill" id="gpsWeatherBtn" onclick="fetchGpsWeather(true)" title="點擊以 GPS 取得所在位置即時氣溫">
@@ -637,6 +637,7 @@
     </div>
     <div class="mode-tabs">
       <button class="mode-btn active" onclick="switchMode('itinerary')" id="btn-itinerary">行程</button>
+      <button class="mode-btn" onclick="switchMode('transit')" id="btn-transit">交通・小費</button>
       <button class="mode-btn" onclick="switchMode('checklist')" id="btn-checklist">清單</button>
     </div>
   </div>
@@ -644,6 +645,64 @@
 </header>
 
 <main id="itineraryView"></main>
+
+<main id="transitView" class="hidden">
+  <div class="day-header-card">
+    <div class="day-title-row">
+      <div class="day-title">大眾運輸 & 小費攻略</div>
+      <div class="day-city">紐約・華盛頓・費城</div>
+    </div>
+    <div class="day-summary">搭地鐵公車不迷路，結帳給小費也不用站在螢幕前緊張囉！</div>
+  </div>
+
+  <div class="checklist-card">
+    <div class="checklist-title">🗽 紐約 NYC（MTA 地鐵 & 公車）</div>
+    <ul class="history-list" style="font-size:0.88rem; line-height:1.65;">
+      <li><strong>推薦查詢 App：</strong>最準即時動態用 <strong>The Official MTA App</strong>（含電梯維修與改線公告）；轉乘、車廂與出入口導航用 <strong>Citymapper</strong> 或 <strong>Google Maps</strong>。</li>
+      <li><strong>刷卡付款：</strong>直接用 <strong>Apple Pay / 感應信用卡（OMNY）</strong>刷進站，不需要特別找機器買卡（每週有扣款上限優惠）。</li>
+      <li><strong>看「字母／數字」與方向：</strong>同一顏色線常有快慢車或不同終點；進站前先確認 <strong>Uptown（往北/上城）</strong> 或 <strong>Downtown（往南/下城）</strong>，以及站內月台標示。</li>
+      <li><strong>公車搭乘（含 SBS 特快公車）：</strong>MTA App 也能查公車即時到站。一般公車為<strong>前門上車、後門下車</strong>（下車前按鈴或拉窗邊黃色纜線）。遇到 <strong>M15-SBS / M34-SBS</strong> 等特快公車，上車前先確認站牌規定是否需在站前機器感應拿票／刷卡。</li>
+      <li><strong>節日與大行李提醒：</strong>12/31 跨年夜與週末常有管制或工程改線，地面公車或步行有時比地鐵穩；進出 <strong>Penn Station</strong> 帶大行李記得走大廳才有電梯。</li>
+    </ul>
+  </div>
+
+  <div class="checklist-card">
+    <div class="checklist-title">🏛️ 華盛頓特區 DC（WMATA Metrorail & Metrobus）</div>
+    <ul class="history-list" style="font-size:0.88rem; line-height:1.65;">
+      <li><strong>刷卡付款（已支援信用卡感應）：</strong>DC 地鐵與公車已全面支援 <strong>Tap. Ride. Go. 感應支付</strong>，可直接刷實體感應信用卡（Visa/Mastercard/Amex/Discover）或 <strong>Apple Pay / Google Pay</strong>，不用再特別買卡或加值 SmarTrip！</li>
+      <li><strong>感應支付小提醒：</strong>地鐵為距離計費，進出站<strong>都要刷「同一張」卡或同一個裝置</strong>（轉乘公車刷同一張卡也有轉乘優惠），一人一張卡；若錢包已有 SmarTrip 虛擬卡，想改刷信用卡記得先切換「快速交通卡（Express Mode）」設定。</li>
+      <li><strong>看「顏色＋終點站名」：</strong>DC 地鐵（橘/銀/藍線在市中心共軌）一定要看清車頭顏色與終點站名再上車，避免搭錯支線。</li>
+      <li><strong>手扶梯禮儀：</strong>靠右站立、左側通行（這點 DC 人非常嚴格）。</li>
+      <li><strong>喬治敦交通（無地鐵站）：</strong>去 Clyde's of Georgetown 可搭橘/銀/藍線到 <strong>Foggy Bottom</strong> 轉 31/33 號公車，或直接叫 Uber 最省時。</li>
+      <li><strong>推薦查詢 App：</strong><strong>Google Maps</strong> 或 <strong>Citymapper</strong>（看公車與地鐵轉乘都很順）。</li>
+    </ul>
+  </div>
+
+  <div class="checklist-card">
+    <div class="checklist-title">🔔 費城 Philadelphia（SEPTA 地鐵 & 公車）</div>
+    <ul class="history-list" style="font-size:0.88rem; line-height:1.65;">
+      <li><strong>刷卡付款：</strong>地鐵與公車已支援感應支付（Apple Pay / 信用卡），進站直接刷即可。</li>
+      <li><strong>主要路線辨識：</strong>我們行程主要搭 <strong>MFL（Market-Frankford Line 藍線）</strong>，往返 30th St 火車站與 15th St 市中心飯店非常直覺（約 10 分鐘免轉乘）。</li>
+      <li><strong>公車搭乘：</strong>前往東州教養所（48/43 號）或瑞汀市場（48 號）一樣是前門上車感應、後門下車，可用 <strong>SEPTA App</strong> 或 <strong>Google Maps</strong> 查到站時間。</li>
+      <li><strong>跨城火車提醒：</strong>Amtrak 30 街車站候車若行李多，可善用車站免費／小費制的紅帽搬運服務（<strong>Red Cap</strong>），還能優先引導上月台。</li>
+    </ul>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-title">💵 美國小費速查攻略（含 % 數與避坑提醒）</div>
+    <ul class="history-list" style="font-size:0.88rem; line-height:1.65;">
+      <li><strong>餐廳內用（桌邊服務）：</strong>一般給 <strong>18%～20%</strong>（服務很好可給 <strong>22%+</strong>，午餐至少 15%～18%）。<strong>計算口訣：看「稅前金額（Subtotal）」來算！</strong>很多紐約帳單上的建議小費會用「稅後金額」算，記得先檢查一下。</li>
+      <li><strong>先看帳單有沒有自動加收：</strong>確認是否有 <strong>Service Charge / Gratuity / Auto-gratuity</strong>（部分觀光區餐廳或多人用餐會直接先加收 18%～20%），有的話就不用重複給囉！</li>
+      <li><strong>咖啡廳／外帶／美食街／速食店：</strong>iPad 轉過來通常會跳 15%～25% 選項，但<strong>純外帶、自助結帳或沒提供桌邊服務其實可以選 No Tip（0%）或只給 $1</strong>，完全不用有壓力。</li>
+      <li><strong>酒吧（Bar）：</strong>點調酒或啤酒直接給 <strong>$1～$2／杯</strong>，或是總帳單的 <strong>18%～20%</strong>。</li>
+      <li><strong>計程車／Uber／Lyft：</strong>一般給車資的 <strong>15%～20%</strong>；若有幫忙搬大件行李上後車廂，可多加 <strong>$1～$2／件</strong>。</li>
+      <li><strong>飯店行李員／Red Cap 搬運：</strong>車站紅帽搬運（如費城 30 街車站）或飯店 Bellhop，一般給 <strong>$2～$5／件行李</strong>。</li>
+      <li><strong>客房清潔（Housekeeping）：</strong>每天早上出門前放床頭或枕頭上 <strong>$2～$5／晚</strong>（建議每天放，因為打掃人員每天可能不同）。</li>
+      <li><strong>免費／預約制導覽員：</strong>一般給 <strong>$5～$10／人</strong>，覺得講解非常精彩可以給到 $15～$20。</li>
+      <li><strong>劇院／博物館寄放外套（Coat Check）：</strong>若標示為免費但有放小費箱，一般放 <strong>$1～$2／件</strong> 即可。</li>
+    </ul>
+  </div>
+
+</main>
 
 <main id="checklistView" class="hidden">
   <div class="checklist-card">
@@ -806,21 +865,20 @@ const tripData = [
         "name": "晚上・喬治敦經典晚餐",
         "events": [
           {
-            "time": "18:30",
-            "title": "Martin's Tavern 晚餐",
+            "time": "18:45",
+            "title": "Clyde's of Georgetown 晚餐",
             "transitBefore": "地鐵 橘/銀/藍線（Capitol South → Foggy Bottom）轉公車 31 / 33 號直達喬治敦（約 35 分鐘）",
-            "note": "喬治敦沒有地鐵站，搭橘/銀/藍線至 Foggy Bottom 出站轉 31 或 33 號公車最順路（或直接叫 Uber 約 18 分鐘）。",
-            "tag": "food",
-            "tagText": "預約/名店晚餐",
-            "map": "Martin's Tavern Washington DC",
+            "note": "已訂位 18:45（喬治敦 M Street 經典美式餐酒館；喬治敦沒有地鐵站，搭橘/銀/藍線至 Foggy Bottom 出站轉 31 或 33 號公車最順路，或直接叫 Uber 約 18 分鐘）。",
+            "tag": "book",
+            "tagText": "已訂位 18:45",
+            "map": "Clyde's of Georgetown 3236 M St NW Washington DC",
             "history": {
               "points": [
-                "創立於1933年（美國禁酒令結束當年），由前美式足球員 Billy Martin 開設，已傳承四代。",
-                "店內第3號卡座（Booth #3）被稱為「求婚包廂」，1953年6月24日，當時還是參議員的約翰·甘迺迪（JFK）便在此向賈桂琳求婚！",
-                "從杜魯門到拜登，幾乎每位現代美國總統都曾光臨此地。"
+                "創立於1963年，是華盛頓特區最經典的美式老牌餐酒館集團 Clyde's Restaurant Group 的創始旗艦店，坐落於喬治敦熱鬧的 M Street 歷史街區。",
+                "以復古紅木裝潢、經典美式漢堡、蟹肉餅（Crab Cakes）與早午餐聞名，也是數十年來華府政商名流與喬治敦大學師生聚會的指標餐廳。"
               ],
               "links": [
-                { "text": "💍 官網故事：JFK求婚卡座傳奇", "url": "https://www.martinstavern.com/our-story/" }
+                { "text": "🍽️ Clyde's of Georgetown 官網介紹", "url": "https://www.clydes.com/location/georgetown/" }
               ]
             }
           }
@@ -864,7 +922,7 @@ const tripData = [
             "time": "12:30",
             "title": "國家藝廊 National Gallery of Art",
             "transitBefore": "地鐵 橘/銀/藍線直達（Eastern Market → Federal Triangle 或 Smithsonian，免轉乘・約 15 分鐘）",
-            "note": "免預約入場，館內設有免費置物區，B1 有美食街可補給。",
+            "note": "免預約入場，館內設有免費置物區與外套寄放服務（Coat Check），B1 有美食街可補給。",
             "map": "National Gallery of Art Washington DC",
             "history": {
               "points": [
@@ -990,7 +1048,7 @@ const tripData = [
           {
             "time": "10:40 - 11:40",
             "title": "國會大廈導覽 (1 小時)",
-            "note": "已預約導覽，結束後 12:00 可直接在國會食堂吃午餐。",
+            "note": "已預約導覽；訪客中心設有免費外套寄放／置物服務（Coat Check），結束後 12:00 可直接在國會食堂吃午餐。",
             "tag": "book",
             "tagText": "已預約 10:40",
             "map": "United States Capitol",
@@ -1251,12 +1309,12 @@ const tripData = [
         "name": "上午・租車前進免稅州購物",
         "events": [
           {
-            "time": "09:00",
+            "time": "08:30",
             "title": "飯店 Check-out → 前往 30 街車站租車",
             "transitBefore": "地鐵 MFL 藍線直達（15th St → 30th St，免轉乘・約 10 分鐘）",
-            "note": "辦理退房並前往 Philadelphia 30th Street Station 取車。",
+            "note": "08:30 辦理退房並前往 Philadelphia 30th Street Station 取車。",
             "tag": "trans",
-            "tagText": "租車自駕",
+            "tagText": "08:30 退房・租車",
             "map": "30th Street Station Philadelphia"
           },
           {
@@ -1276,18 +1334,20 @@ const tripData = [
         ]
       },
       {
-        "name": "下午・還車與準備回紐約",
+        "name": "下午・離開商場、還車與準備回紐約",
         "events": [
           {
-            "time": "15:30",
-            "title": "最晚 15:30 從商場出發回費城",
-            "note": "預留充足車程避免塞車，16:30 若有時間可去 Reading Terminal Market 買晚餐上車吃。",
-            "map": "Reading Terminal Market"
+            "time": "16:00（最晚 16:30）",
+            "title": "從 Christiana Mall 出發回費城",
+            "note": "16:00 離開商場（最晚 16:30 出發），預留充足車程避免塞車返回費城。",
+            "tag": "trans",
+            "tagText": "16:00 離開・最晚16:30",
+            "map": "Christiana Mall Newark DE"
           },
           {
-            "time": "17:00",
+            "time": "17:30",
             "title": "還車 → 18:00 車站等車",
-            "note": "17:00 準時還車。18:00 在費城車站候車（行李多可善用車站紅帽搬運服務 Red Cap）。",
+            "note": "17:30 準時還車。18:00 在費城車站候車（行李多可善用車站紅帽搬運服務 Red Cap）。",
             "map": "30th Street Station Philadelphia"
           }
         ]
@@ -1535,7 +1595,7 @@ const tripData = [
             "time": "20:00",
             "title": "百老匯：《芝加哥》Chicago",
             "walkBefore": "從時代廣場步行約 7 分鐘",
-            "note": "晚餐隨意吃墊肚子，準時前往 Ambassador Theater 欣賞經典百老匯音樂劇！散場可走至 50 St 或 49 St 搭 E / R 線回 LIC。",
+            "note": "晚餐隨意吃墊肚子，準時前往 Ambassador Theater 欣賞經典百老匯音樂劇！劇院設有付費外套寄放（Coat Check，通常每件約 $4–$5 美元，建議先確認當日開放與現金/刷卡）；散場可走至 50 St 或 49 St 搭 E / R 線回 LIC。",
             "tag": "book",
             "tagText": "已購票 20:00",
             "map": "Ambassador Theatre New York",
@@ -1618,7 +1678,7 @@ const tripData = [
             "time": "10:00",
             "title": "古根漢美術館 Solomon R. Guggenheim Museum",
             "transitBefore": "地鐵 E 線轉 4 / 5 / 6 號線（Queens Plaza → Lexington Av/59 St 轉 4/5/6 → 86 St，僅轉 1 次・約 28 分鐘）",
-            "note": "09:30 出門。注意：最晚 12:30 一定要離開，以免趕不上下午重頭戲！",
+            "note": "09:30 出門；館內設有免費外套寄放／置物區（Coat Check，大型背包或行李通常需寄放）。注意：最晚 12:30 一定要離開，以免趕不上下午重頭戲！",
             "tag": "book",
             "tagText": "最晚12:30離開",
             "map": "Solomon R. Guggenheim Museum",
@@ -1669,7 +1729,7 @@ const tripData = [
             "time": "13:30 - 15:45",
             "title": "歌劇魅影假面舞會 Masquerade",
             "transitBefore": "地鐵 4 / 5 / 6 號線直達（86 St → 59 St 或 51 St，免轉乘・約 20 分鐘）",
-            "note": "13:30 抵達報到，13:45 正式開演至 15:45。結束後看體力可先回民宿換輕便衣服。",
+            "note": "13:30 抵達報到，13:45 正式開演至 15:45；演出場地通常提供外套寄放（Coat Check，建議依現場指引寄放厚外套以免走動過熱）。結束後看體力可先回民宿換輕便衣服。",
             "tag": "book",
             "tagText": "重要場次 13:30報到",
             "map": "Masquerade NYC",
@@ -1857,7 +1917,7 @@ const tripData = [
             "time": "10:00 - 13:30",
             "title": "The Metropolitan Museum of Art 大都會博物館",
             "transitBefore": "地鐵 E 線轉 4 / 5 / 6 號線（Queens Plaza → Lexington Av/59 St 轉 4/5/6 → 86 St，僅轉 1 次・約 28 分鐘）",
-            "note": "09:30 出門，預計參觀 3~4 小時。小撇步：記得帶手機耳機，可免費連官網聽中文語音導覽！",
+            "note": "09:30 出門，預計參觀 3~4 小時；館內設有外套寄放服務（Coat Check，大件背包／行李需依規定寄放）。小撇步：記得帶手機耳機，可免費連官網聽中文語音導覽！",
             "map": "The Metropolitan Museum of Art",
             "history": {
               "points": [
@@ -2231,7 +2291,7 @@ const tripData = [
             "time": "11:30",
             "title": "MoMA 現代藝術博物館",
             "transitBefore": "地鐵 E 或 M 線直達（5 Av/53 St 站出站即達，免轉乘・約 10 分鐘）",
-            "note": "欣賞梵谷《星夜》、莫內《睡蓮》等現代藝術大師真跡。",
+            "note": "欣賞梵谷《星夜》、莫內《睡蓮》等現代藝術大師真跡；館內設有外套寄放（Coat Check，大型背包／行李需依規定寄放）。",
             "map": "The Museum of Modern Art MoMA",
             "history": {
               "points": [
@@ -2517,15 +2577,19 @@ function changeDay(delta) {
 
 function switchMode(mode) {
   const isItin = mode === 'itinerary';
+  const isTransit = mode === 'transit';
   const isCheck = mode === 'checklist';
 
   document.getElementById('btn-itinerary').classList.toggle('active', isItin);
+  document.getElementById('btn-transit').classList.toggle('active', isTransit);
   document.getElementById('btn-checklist').classList.toggle('active', isCheck);
 
   document.getElementById('itineraryView').classList.toggle('hidden', !isItin);
+  document.getElementById('transitView').classList.toggle('hidden', !isTransit);
   document.getElementById('dayScroller').classList.toggle('hidden', !isItin);
   document.getElementById('bottomNav').classList.toggle('hidden', !isItin);
   document.getElementById('checklistView').classList.toggle('hidden', !isCheck);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderChecklists() {
